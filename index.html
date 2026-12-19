@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,935 +6,137 @@
 <meta name="theme-color" content="#101b2a">
 <title>MAI FOOD PROCESSING | Enterprise Command Centre</title>
 <style>
-:root{
- --bg:#f3f5f8;--surface:#fff;--surface2:#f7f8fa;--ink:#172334;--muted:#718096;
- --line:#e4e9ef;--nav:#101b2a;--nav2:#17283c;--gold:#d99a36;--gold2:#f4e4c9;
- --green:#198566;--red:#c34f4f;--blue:#3978b8;--shadow:0 10px 30px rgba(24,39,58,.07);
- --radius:16px
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-
+:root{--bg:#f3f5f8;--surface:#fff;--ink:#172334;--muted:#718096;--line:#e4e9ef;--nav:#101b2a;--gold:#d99a36;--green:#198566;--red:#c34f4f;--blue:#3978b8;--shadow:0 10px 30px rgba(24,39,58,.07);--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}
-
-.sidebar{
- background:linear-gradient(180deg,#101b2a 0%,#14263a 100%);
- color:#e8eef5;min-height:100vh;padding:24px 15px 18px;
- position:sticky;top:0;height:100vh;overflow-y:auto;
- border-right:1px solid #29394b;
- scrollbar-width:thin;scrollbar-color:#526174 #101b2a;
-}
-
-.brand{
- display:flex;align-items:center;gap:11px;
- padding:4px 8px 24px;border-bottom:1px solid #344355;
-}
-.brandmark{
- width:42px;height:42px;border-radius:13px;
- background:linear-gradient(145deg,#f6d28e,#c28a35);
- display:grid;place-items:center;color:#172334;
- font-weight:900;font-size:19px;letter-spacing:-1px;
- box-shadow:0 4px 14px #0004;border:1px solid #f8dba8;
- flex-shrink:0;
-}
-.brand strong{display:block;font-size:12px;letter-spacing:.075em;color:#fff}
-.brand small{
- display:block;color:#e0bd83;font-size:9px;
- letter-spacing:.16em;margin-top:4px;
-}
-
-.navlabel{
- font-size:9px;color:#d2a85e;letter-spacing:.17em;
- font-weight:800;padding:23px 10px 8px;
-}
-.navbtn{
- border:1px solid transparent;background:transparent;color:#bdc8d5;
- width:100%;text-align:left;padding:10px 11px;
- border-radius:9px;display:flex;align-items:center;
- gap:11px;margin:3px 0;font-size:12px;font-weight:600;
- min-height:42px;transition:background .18s,border-color .18s,color .18s;
-}
-.navbtn .ico{width:19px;min-width:19px;text-align:center;font-size:15px;color:#e1b96e}
-.navbtn:hover{background:#24374c;color:#fff;border-color:#405269}
-.navbtn.active{
- background:linear-gradient(90deg,#30445a,#21364a);
- color:#fff;border-color:#405269;
- box-shadow:inset 3px 0 #e0ae59;
-}
-.navbtn.active .ico{color:#f0c77f}
-
-.sidebarfoot{
- border-top:1px solid #344355;margin-top:20px;
- padding:17px 8px 8px;color:#aab8c7;
- font-size:10px;line-height:1.8;
-}
-
-/* BRANCH NETWORK */
-
-.branch-network{
- margin:5px 0 0;padding:12px 11px;
- background:#192c40;border:1px solid #34485d;
- border-radius:11px;
-}
-.branch-network-title{
- color:#e5c184;font-size:9px;font-weight:800;
- letter-spacing:.13em;margin-bottom:10px;
-}
-.branch-item{
- display:flex;align-items:center;gap:9px;
- color:#e7edf3;font-size:11px;padding:9px 0;
- border-bottom:1px solid #ffffff12;
-}
-.branch-item:last-child{border-bottom:0}
-.branch-dot{
- width:7px;height:7px;flex:0 0 7px;
- border-radius:50%;background:#d9a44e;
- box-shadow:0 0 7px #d9a44e66;
-}
-.branch-item strong{
- display:block;color:#e7edf3;font-size:10px;
- letter-spacing:.06em;
-}
-.branch-item small{
- display:block;color:#93a5b8;font-size:9px;margin-top:2px;
-}
-
-/* AUTHORISED SIGNATURE */
-
-.noella-signature{
- text-align:center;padding:15px 5px 12px;
- margin-top:13px;border-top:1px solid #344355;
-}
-.noella-signature small{
- display:block;color:#9cabb9;font-size:8px;
- letter-spacing:.16em;font-weight:800;
-}
-.noella-signature strong{
- display:block;color:#edc47e;
- font-family:"Brush Script MT","Segoe Script",cursive;
- font-size:31px;font-weight:400;line-height:1.5;
-}
-
-/* DEVELOPER CREDIT AND SIGNATURE WATERMARK */
-
-.developer-credit{
- position:relative;isolation:isolate;overflow:hidden;
- text-align:center;color:#91a1b3;font-size:9px;
- line-height:1.8;padding:13px 7px 12px;
- margin-top:5px;border-top:1px solid #344355;
- border-radius:8px;
- background:linear-gradient(135deg,#ffffff08,#ffffff02);
-}
-.developer-credit > *{position:relative;z-index:1}
-.developer-credit .developer-label{
- color:#aab8c7;font-size:8px;font-weight:800;
- letter-spacing:.15em;margin-bottom:5px;
-}
-.developer-credit b{
- display:block;color:#e4c18a;font-size:10px;
- letter-spacing:.08em;
-}
-.developer-credit .developer-name{
- color:#dce4ed;font-size:10px;margin-top:5px;
-}
-.developer-watermark{
- position:absolute;z-index:0;left:50%;top:50%;
- transform:translate(-50%,-50%) rotate(-13deg);
- color:#fff;opacity:.055;font-size:36px;
- font-weight:900;letter-spacing:5px;
- white-space:nowrap;pointer-events:none;
-}
-
-/* MAIN APPLICATION */
-
-.main{min-width:0}
-.topbar{
- height:72px;background:#fff;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 30px;position:sticky;top:0;z-index:5;
-}
-.top-left{display:flex;align-items:center;gap:13px}
-.topbar h1{font-size:17px;margin:0;font-weight:750}
-.crumb{font-size:11px;color:var(--muted);margin-top:2px}
-.top-actions{display:flex;align-items:center;gap:10px}
-.pill{
- display:inline-flex;align-items:center;gap:6px;
- padding:6px 10px;border-radius:999px;
- background:#edf6f2;color:#187456;
- font-size:11px;font-weight:750;
-}
-.avatar{
- width:34px;height:34px;border-radius:50%;
- background:var(--gold2);color:#795016;
- display:grid;place-items:center;font-weight:800;
-}
-.mobilemenu{
- display:none;border:0;background:transparent;
- font-size:22px;color:var(--ink);
-}
-.content{padding:27px 30px 50px;max-width:1600px;margin:auto}
-.pagehead{
- display:flex;justify-content:space-between;align-items:flex-start;
- gap:16px;margin-bottom:22px;
-}
-.pagehead h2{font-size:24px;margin:0 0 5px;letter-spacing:-.035em}
-.pagehead p{margin:0;color:var(--muted);max-width:700px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{
- border:1px solid var(--line);background:#fff;color:var(--ink);
- border-radius:10px;padding:9px 13px;font-weight:700;font-size:12px;
-}
-.btn:hover{background:#f8fafc}
-.btn.primary{background:var(--nav);color:#fff;border-color:var(--nav)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#1c2633}
-.btn.danger{color:var(--red);border-color:#f0d7d7}
-.btn.small{padding:6px 9px;font-size:11px}
-.grid{display:grid;gap:15px}
-.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
-.card{
- background:var(--surface);border:1px solid var(--line);
- border-radius:var(--radius);box-shadow:var(--shadow);
-}
-.kpi{padding:17px 18px}
-.kpi-top{
- display:flex;justify-content:space-between;align-items:center;
- color:var(--muted);font-size:11px;font-weight:700;
-}
-.kpi-icon{
- width:31px;height:31px;display:grid;place-items:center;
- background:#f4f0e8;border-radius:10px;color:#97621d;font-size:15px;
-}
-.kpi-value{font-size:25px;font-weight:800;letter-spacing:-.04em;margin:10px 0 2px}
-.kpi-note{font-size:11px;color:var(--muted)}
-.cols{grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr)}
-.cardhead{
- padding:17px 19px;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.cardhead h3{font-size:14px;margin:0}
-.cardbody{padding:17px 19px}
-.muted{color:var(--muted)}
-.smalltext{font-size:11px;color:var(--muted)}
-.tablewrap{overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:620px}
-th{
- text-align:left;color:#8190a2;font-size:10px;
- text-transform:uppercase;letter-spacing:.08em;background:#fafbfd;
-}
-th,td{padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{font-size:12px}
-tr:last-child td{border-bottom:0}
-.status{
- display:inline-flex;padding:4px 8px;border-radius:999px;
- font-size:10px;font-weight:750;background:#eef2f6;color:#526173;
-}
-.status.green{background:#e8f5ef;color:#187451}
-.status.amber{background:#fff4df;color:#936319}
-.status.red{background:#faeaea;color:#a43b3b}
-.status.blue{background:#eaf2fb;color:#34699f}
-.sectiongrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.modulecard{padding:17px;cursor:pointer;transition:.15s}
-.modulecard:hover{transform:translateY(-2px);border-color:#d8b77f}
-.moduleicon{
- width:37px;height:37px;border-radius:11px;background:#f7f0e5;
- color:#93611e;display:grid;place-items:center;font-size:17px;margin-bottom:12px;
-}
-.modulecard h3{font-size:13px;margin:0 0 5px}
-.modulecard p{font-size:11px;color:var(--muted);margin:0}
-.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.search{min-width:220px;flex:1;position:relative}
-.search input{
- width:100%;padding:10px 12px 10px 34px;
- border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;
-}
-.search span{position:absolute;left:12px;top:9px;color:#8997a8}
-select,input,textarea{
- border:1px solid var(--line);border-radius:9px;
- padding:9px 10px;background:#fff;color:var(--ink);outline:none;
-}
-input:focus,select:focus,textarea:focus{
- border-color:#c79a54;box-shadow:0 0 0 3px rgba(217,154,54,.12);
-}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:flex;flex-direction:column;gap:5px}
-.field label{font-size:11px;font-weight:750;color:#58677a}
-.field.full{grid-column:1/-1}
-.field input,.field select,.field textarea{width:100%}
-.modalback{
- position:fixed;inset:0;background:rgba(12,22,34,.52);z-index:20;
- display:none;align-items:center;justify-content:center;padding:18px;
-}
-.modalback.show{display:flex}
-.modal{
- background:#fff;border-radius:17px;width:min(620px,100%);
- max-height:90vh;overflow:auto;box-shadow:0 25px 70px rgba(0,0,0,.25);
-}
-.modalhead{
- padding:18px 21px;border-bottom:1px solid var(--line);
- display:flex;justify-content:space-between;align-items:center;
-}
-.modalhead h3{margin:0;font-size:16px}
-.modalbody{padding:20px}
-.modalfoot{
- padding:14px 20px;border-top:1px solid var(--line);
- display:flex;justify-content:flex-end;gap:8px;
-}
-.close{border:0;background:transparent;font-size:22px;color:var(--muted)}
-.empty{text-align:center;padding:35px 15px;color:var(--muted)}
-.empty strong{display:block;color:var(--ink);margin-bottom:5px}
-.barlist{display:grid;gap:14px}
-.barrow{
- display:grid;grid-template-columns:100px 1fr 55px;
- gap:10px;align-items:center;font-size:11px;
-}
-.track{height:8px;background:#edf0f4;border-radius:99px;overflow:hidden}
-.fill{height:100%;background:var(--gold);border-radius:99px}
-.notice{
- padding:13px 15px;background:#fff8eb;border:1px solid #f1dfbf;
- color:#77531f;border-radius:12px;font-size:12px;
-}
-.contactbox{background:var(--nav);color:#fff;border-radius:15px;padding:19px}
-.contactbox .muted{color:#b8c5d3}
-.contactlink{color:#f4c77e;text-decoration:none;font-weight:800}
-.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.quick{
- border:1px solid var(--line);border-radius:11px;
- padding:12px;text-align:left;background:#fff;
-}
-.quick b{display:block;font-size:12px;margin-top:7px}
-.quick span{font-size:17px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-.footer-note{font-size:10px;color:var(--muted);margin-top:18px}
-
-/* RESPONSIVE LAYOUT */
-
-@media(max-width:1050px){
- .kpis{grid-template-columns:repeat(2,1fr)}
- .cols{grid-template-columns:1fr}
- .sectiongrid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:720px){
- .app{grid-template-columns:1fr}
- .sidebar{
-  position:fixed;z-index:15;left:-275px;top:0;
-  width:258px;height:100vh;min-height:100vh;
-  transition:left .2s;padding:19px 14px 25px;
- }
- .sidebar.open{left:0;box-shadow:20px 0 50px #0004}
- .mobilemenu{display:block}
- .topbar{height:62px;padding:0 15px}
- .topbar h1{font-size:14px}
- .top-actions .pill{display:none}
- .content{padding:20px 14px 35px}
- .pagehead{display:block}
- .pagehead .actions{margin-top:14px}
- .pagehead h2{font-size:21px}
- .kpis{gap:9px}
- .kpi{padding:13px}
- .kpi-value{font-size:21px}
- .sectiongrid{grid-template-columns:1fr 1fr;gap:9px}
- .modulecard{padding:13px}
- .formgrid,.two{grid-template-columns:1fr}
- .quickgrid{grid-template-columns:repeat(2,1fr)}
- .branch-network{margin-top:5px}
-}
-@media(max-width:390px){
- .kpis{grid-template-columns:1fr 1fr}
- .sectiongrid{grid-template-columns:1fr}
- .topbar h1{font-size:13px}
- .crumb{font-size:9px}
-}
+.sidebar{background:linear-gradient(180deg,#101b2a,#14263a);color:#e8eef5;height:100vh;position:sticky;top:0;overflow-y:auto;padding:20px 14px;border-right:1px solid #29394b;scrollbar-width:thin}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px;border-bottom:1px solid #344355}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f6d28e,#c28a35);display:grid;place-items:center;color:#172334;font-weight:900;font-size:19px;flex-shrink:0}.brand strong{display:block;font-size:12px;letter-spacing:.075em;color:#fff}.brand small{display:block;color:#e0bd83;font-size:9px;letter-spacing:.16em;margin-top:4px}
+.navlabel{font-size:9px;color:#d2a85e;letter-spacing:.15em;font-weight:800;padding:20px 10px 7px}.navbtn{border:1px solid transparent;background:transparent;color:#bdc8d5;width:100%;text-align:left;padding:10px;border-radius:9px;display:flex;align-items:center;gap:10px;margin:3px 0;font-size:12px;font-weight:650;min-height:41px}.navbtn .ico{width:19px;min-width:19px;text-align:center;color:#e1b96e;font-size:15px}.navbtn:hover{background:#24374c;color:#fff}.navbtn.active{background:#30445a;color:#fff;border-color:#405269;box-shadow:inset 3px 0 #e0ae59}
+.sidebarfoot{border-top:1px solid #344355;margin-top:18px;padding:14px 7px;color:#aab8c7;font-size:10px;line-height:1.8}.branch-network{padding:12px;background:#192c40;border:1px solid #34485d;border-radius:11px}.branch-network-title{color:#e5c184;font-size:9px;font-weight:800;letter-spacing:.13em;margin-bottom:8px}.branch-item{color:#e7edf3;font-size:10px;padding:7px 0;border-bottom:1px solid #ffffff12}.branch-item:last-child{border:0}.branch-item strong{display:block}.branch-item small{color:#93a5b8;font-size:9px}.noella-signature{text-align:center;padding:12px 5px;margin-top:10px;border-top:1px solid #344355}.noella-signature small{display:block;color:#9cabb9;font-size:8px;letter-spacing:.16em;font-weight:800}.noella-signature strong{display:block;color:#edc47e;font-family:cursive;font-size:29px;font-weight:400}.developer-credit{text-align:center;color:#91a1b3;font-size:9px;padding:12px 5px;border-top:1px solid #344355}.developer-credit b{display:block;color:#e4c18a;font-size:10px;letter-spacing:.08em}
+.main{min-width:0;height:100vh;overflow-y:auto}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.topbar h1{font-size:17px;margin:0}.crumb{font-size:11px;color:var(--muted);margin-top:2px}.top-actions{display:flex;align-items:center;gap:10px}.pill{padding:6px 10px;border-radius:999px;background:#edf6f2;color:#187456;font-size:11px;font-weight:750}.avatar{width:34px;height:34px;border-radius:50%;background:#f4e4c9;color:#795016;display:grid;place-items:center;font-weight:800}
+.content{padding:27px 30px 50px;max-width:1600px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.pagehead h2{font-size:24px;margin:0 0 5px;letter-spacing:-.035em}.pagehead p{margin:0;color:var(--muted);max-width:760px}.actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:700;font-size:12px}.btn:hover{background:#f8fafc}.btn.primary{background:var(--nav);color:#fff;border-color:var(--nav)}.btn.gold{background:var(--gold);border-color:var(--gold);color:#1c2633}.btn.danger{color:var(--red);border-color:#f0d7d7}.btn.small{padding:6px 9px;font-size:11px}
+.grid{display:grid;gap:15px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.kpi{padding:16px 18px}.kpi-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700}.kpi-icon{width:31px;height:31px;display:grid;place-items:center;background:#f4f0e8;border-radius:10px;color:#97621d}.kpi-value{font-size:25px;font-weight:800;margin:9px 0 2px}.kpi-note,.smalltext{font-size:11px;color:var(--muted)}.cols{grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr)}.two{grid-template-columns:1fr 1fr}.cardhead{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.cardhead h3{font-size:14px;margin:0}.cardbody{padding:17px 19px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th{text-align:left;color:#8190a2;font-size:10px;text-transform:uppercase;letter-spacing:.08em;background:#fafbfd}th,td{padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap}td{font-size:12px}tr:last-child td{border-bottom:0}.status{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:750;background:#eef2f6;color:#526173}.status.green{background:#e8f5ef;color:#187451}.status.amber{background:#fff4df;color:#936319}.status.red{background:#faeaea;color:#a43b3b}.status.blue{background:#eaf2fb;color:#34699f}.sectiongrid{grid-template-columns:repeat(3,minmax(0,1fr))}.modulecard{padding:17px;cursor:pointer}.modulecard:hover{border-color:#d8b77f;transform:translateY(-1px)}.moduleicon{width:37px;height:37px;border-radius:11px;background:#f7f0e5;color:#93611e;display:grid;place-items:center;font-size:17px;margin-bottom:12px}.modulecard h3{font-size:13px;margin:0 0 5px}.modulecard p{font-size:11px;color:var(--muted);margin:0}.search{min-width:200px;flex:1;position:relative}.search input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.toolbar{margin-bottom:14px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;font-weight:750;color:#58677a}.field.full{grid-column:1/-1}.field input,.field select,.field textarea,input,select,textarea{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}.field input,.field select,.field textarea{width:100%}input:focus,select:focus,textarea:focus{border-color:#c79a54;box-shadow:0 0 0 3px #d99a361f}.modalback{position:fixed;inset:0;background:#0c162c88;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:#fff;border-radius:17px;width:min(700px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 70px #0004}.modalhead{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h3{margin:0;font-size:16px}.modalbody{padding:19px}.modalfoot{padding:13px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.close{border:0;background:transparent;font-size:22px;color:var(--muted)}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:4px}.notice{padding:13px 15px;background:#fff8eb;border:1px solid #f1dfbf;color:#77531f;border-radius:12px;font-size:12px;margin-bottom:14px}.contactlink{color:#9a6b2e;font-weight:800}.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick{border:1px solid var(--line);border-radius:11px;padding:12px;text-align:left;background:#fff}.quick b{display:block;font-size:12px;margin-top:7px}.quick span{font-size:17px}.barlist{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:95px 1fr 35px;gap:9px;align-items:center;font-size:11px}.track{height:8px;background:#edf0f4;border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--gold)}.footer-note{font-size:10px;color:var(--muted);margin-top:18px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.tab{border:1px solid var(--line);background:#fff;padding:8px 11px;border-radius:9px;font-size:11px;font-weight:750}.tab.active{background:var(--nav);color:#fff;border-color:var(--nav)}.metricline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.metricline:last-child{border:0}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.sectiongrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.app{grid-template-columns:112px minmax(0,1fr)}.sidebar{padding:12px 6px;height:100dvh}.brand{display:block;text-align:center;padding:2px 0 12px}.brandmark{margin:0 auto 7px;width:34px;height:34px}.brand strong{font-size:8px;line-height:1.35;letter-spacing:.02em}.brand small{font-size:6px;letter-spacing:.04em}.navlabel{font-size:7px;letter-spacing:.04em;padding:14px 3px 5px;text-align:center}.navbtn{display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:7px 3px;font-size:9px;line-height:1.15;min-height:49px;margin:2px 0;overflow-wrap:anywhere}.navbtn .ico{font-size:15px;width:auto;min-width:0}.sidebarfoot{padding:8px 2px;font-size:8px}.branch-network{padding:7px 5px}.branch-network-title{font-size:7px;letter-spacing:0;text-align:center}.branch-item{font-size:8px;padding:5px 0;line-height:1.2}.branch-item strong{font-size:7px;overflow-wrap:anywhere}.branch-item small{font-size:6px}.noella-signature strong{font-size:23px}.developer-credit{font-size:7px;padding:8px 1px;overflow-wrap:anywhere}.developer-credit b{font-size:8px}.topbar{height:62px;padding:0 10px}.topbar h1{font-size:12px}.crumb{font-size:8px}.top-actions .pill{display:none}.avatar{width:28px;height:28px}.content{padding:17px 10px 30px}.pagehead{display:block}.pagehead .actions{margin-top:12px}.pagehead h2{font-size:19px}.pagehead p{font-size:11px}.kpis{gap:8px}.kpi{padding:11px}.kpi-value{font-size:18px}.kpi-top{font-size:9px}.kpi-note{font-size:9px}.sectiongrid{grid-template-columns:1fr 1fr;gap:8px}.modulecard{padding:11px}.modulecard h3{font-size:11px}.modulecard p{font-size:9px}.formgrid,.two{grid-template-columns:1fr}.quickgrid{grid-template-columns:repeat(2,1fr)}.cardhead,.cardbody{padding:12px}.notice{font-size:10px;padding:10px}.tablewrap table{min-width:570px}}
+@media(max-width:390px){.app{grid-template-columns:104px minmax(0,1fr)}.navbtn{font-size:8px}.content{padding-left:8px;padding-right:8px}.kpi-value{font-size:16px}.sectiongrid{grid-template-columns:1fr}.topbar h1{font-size:11px}}
 </style>
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar" id="sidebar">
-
- <div class="brand">
-  <div class="brandmark">M</div>
-  <div>
-   <strong>MAI FOOD PROCESSING</strong>
-   <small>ENTERPRISE COMMAND CENTRE</small>
-  </div>
- </div>
-
- <div class="navlabel">EXECUTIVE</div>
- <button type="button" class="navbtn active" data-page="dashboard"><span class="ico">▦</span>Command Centre</button>
-
- <div class="navlabel">COMMERCIAL MANAGEMENT</div>
- <button type="button" class="navbtn" data-page="products"><span class="ico">▤</span>Product Master Catalogue</button>
- <button type="button" class="navbtn" data-page="customers"><span class="ico">♙</span>Customer Registry</button>
- <button type="button" class="navbtn" data-page="orders"><span class="ico">▣</span>Sales &amp; Orders</button>
- <button type="button" class="navbtn" data-page="wholesale"><span class="ico">▥</span>Wholesale Desk</button>
- <button type="button" class="navbtn" data-page="marketing"><span class="ico">◎</span>Marketing Centre</button>
-
- <div class="navlabel">OPERATIONS &amp; LOGISTICS</div>
- <button type="button" class="navbtn" data-page="production"><span class="ico">⚙</span>Production Control</button>
- <button type="button" class="navbtn" data-page="inventory"><span class="ico">▦</span>Inventory Management</button>
- <button type="button" class="navbtn" data-page="distribution"><span class="ico">⇢</span>Distribution &amp; Fleet</button>
-
- <div class="navlabel">CORPORATE ADMINISTRATION</div>
- <button type="button" class="navbtn" data-page="finance"><span class="ico">TSh</span>Finance &amp; Accounts</button>
- <button type="button" class="navbtn" data-page="reports"><span class="ico">▥</span>Reports &amp; Analytics</button>
- <button type="button" class="navbtn" data-page="settings"><span class="ico">⚙</span>Business Settings</button>
-
- <div class="sidebarfoot">
-
-  <div class="branch-network">
-   <div class="branch-network-title">BRANCH NETWORK</div>
-
-   <div class="branch-item">
-    <span class="branch-dot"></span>
-    <div>
-     <strong>TEGETA KIBAHAONI</strong>
-     <small>MAI FOOD PROCESSING BRANCH</small>
-    </div>
-   </div>
-
-   <div class="branch-item">
-    <span class="branch-dot"></span>
-    <div>
-     <strong>BUNJU</strong>
-     <small>MAI FOOD PROCESSING BRANCH</small>
-    </div>
-   </div>
-
-   <div class="branch-item">
-    <span class="branch-dot"></span>
-    <div>
-     <strong>KIJITONYAMA</strong>
-     <small>MAI FOOD PROCESSING BRANCH</small>
-    </div>
-   </div>
-  </div>
-
-  <div class="noella-signature">
-   <small>AUTHORISED SIGNATURE</small>
-   <strong>Noella</strong>
-  </div>
-
-  <div class="developer-credit">
-   <div class="developer-label">SYSTEM DEVELOPED BY</div>
-   <b>AAMUSH TECHNOLOGIES</b>
-   <div class="developer-name">Dr. J. K. Mushi</div>
-   <span class="developer-watermark" aria-hidden="true">AAMUSH</span>
-  </div>
-
- </div>
+ <div class="brand"><div class="brandmark">M</div><div><strong>MAI FOOD PROCESSING</strong><small>ENTERPRISE COMMAND CENTRE</small></div></div>
+ <div class="navlabel">EXECUTIVE</div><button class="navbtn active" data-page="dashboard"><span class="ico">▦</span>Command Centre</button>
+ <div class="navlabel">COMMERCIAL</div>
+ <button class="navbtn" data-page="products"><span class="ico">▤</span>Product Catalogue</button><button class="navbtn" data-page="customers"><span class="ico">♙</span>Customer Registry</button><button class="navbtn" data-page="orders"><span class="ico">▣</span>Sales & Orders</button><button class="navbtn" data-page="wholesale"><span class="ico">▥</span>Wholesale Desk</button><button class="navbtn" data-page="marketing"><span class="ico">◎</span>Marketing Centre</button>
+ <div class="navlabel">OPERATIONS</div><button class="navbtn" data-page="production"><span class="ico">⚙</span>Production Control</button><button class="navbtn" data-page="inventory"><span class="ico">▦</span>Inventory</button><button class="navbtn" data-page="distribution"><span class="ico">⇢</span>Distribution & Fleet</button>
+ <div class="navlabel">ADMINISTRATION</div><button class="navbtn" data-page="finance"><span class="ico">TSh</span>Finance & Accounts</button><button class="navbtn" data-page="reports"><span class="ico">▥</span>Reports & Analytics</button><button class="navbtn" data-page="settings"><span class="ico">⚙</span>Business Settings</button>
+ <div class="sidebarfoot"><div class="branch-network"><div class="branch-network-title">BRANCH NETWORK</div><div class="branch-item"><strong>TEGETA KIBAHAONI</strong><small>MAI FOOD PROCESSING BRANCH</small></div><div class="branch-item"><strong>BUNJU</strong><small>MAI FOOD PROCESSING BRANCH</small></div><div class="branch-item"><strong>KIJITONYAMA</strong><small>MAI FOOD PROCESSING BRANCH</small></div></div><div class="noella-signature"><small>AUTHORISED SIGNATURE</small><strong>Noella</strong></div><div class="developer-credit">SYSTEM DEVELOPED BY<b>AAMUSH TECHNOLOGIES</b>Dr. J. K. Mushi</div></div>
 </aside>
-
-<main class="main">
- <header class="topbar">
-  <div class="top-left">
-   <button class="mobilemenu" id="menuBtn" aria-label="Open navigation">☰</button>
-   <div>
-    <h1 id="topTitle">Executive Command Centre</h1>
-    <div class="crumb">MAI FOOD PROCESSING / <span id="crumb">OVERVIEW</span></div>
-   </div>
-  </div>
-  <div class="top-actions">
-   <span class="pill">● DAR ES SALAAM</span>
-   <div class="avatar">M</div>
-  </div>
- </header>
- <div class="content" id="content"></div>
-</main>
+<main class="main"><header class="topbar"><div><h1 id="topTitle">Executive Command Centre</h1><div class="crumb">MAI FOOD PROCESSING / <span id="crumb">OVERVIEW</span></div></div><div class="top-actions"><span class="pill">● DAR ES SALAAM</span><div class="avatar">M</div></div></header><div class="content" id="content"></div></main>
 </div>
-
-<div class="modalback" id="modalback">
- <div class="modal">
-  <div class="modalhead">
-   <h3 id="modalTitle">New record</h3>
-   <button class="close" id="modalClose">×</button>
-  </div>
-  <div class="modalbody" id="modalBody"></div>
-  <div class="modalfoot">
-   <button class="btn" id="modalCancel">Cancel</button>
-   <button class="btn primary" id="modalSave">Save record</button>
-  </div>
- </div>
-</div>
-
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h3 id="modalTitle">New record</h3><button class="close" id="modalClose">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot"><button class="btn" id="modalCancel">Cancel</button><button class="btn primary" id="modalSave">Save record</button></div></div></div>
 <script>
 const KEY='mai_food_processing_enterprise_v1';
 const money=n=>'TSh '+Number(n||0).toLocaleString('en-US');
 const today=()=>new Date().toISOString().slice(0,10);
-
-const initial={
- products:[
- {id:'MFP-BRG-001',name:'Economy Burger',category:'Finished Burger',tier:'Economy',price:2500,cost:0,unit:'piece',status:'Active',description:'Entry-level burger. Recipe and portion specification pending confirmation.'},
- {id:'MFP-BRG-002',name:'Classic Burger',category:'Finished Burger',tier:'Classic',price:5000,cost:0,unit:'piece',status:'Active',description:'Classic burger. Recipe and portion specification pending confirmation.'},
- {id:'MFP-BRG-003',name:'Double Burger',category:'Finished Burger',tier:'Double',price:10000,cost:0,unit:'piece',status:'Active',description:'Double burger. Recipe and portion specification pending confirmation.'},
- {id:'MFP-BRG-004',name:'Signature Burger',category:'Finished Burger',tier:'Signature',price:20000,cost:0,unit:'piece',status:'Active',description:'Signature range; price may be configured between TSh 20,000 and 25,000.'},
- {id:'MFP-BRG-005',name:'Grand Burger',category:'Finished Burger',tier:'Grand',price:35000,cost:0,unit:'piece',status:'Active',description:'Grand range; price may be configured between TSh 35,000 and 50,000.'},
- {id:'MFP-BEF-001',name:'Beef Patties',category:'Processed Product',tier:'Beef',price:0,cost:0,unit:'pack',status:'Pending specification',description:'Pack size, weight, storage and price to be confirmed.'},
- {id:'MFP-CHK-001',name:'Chicken Patties',category:'Processed Product',tier:'Chicken',price:0,cost:0,unit:'pack',status:'Pending specification',description:'Pack size, weight, storage and price to be confirmed.'},
- {id:'MFP-VEG-001',name:'Vegetable Patties',category:'Processed Product',tier:'Vegetable',price:0,cost:0,unit:'pack',status:'Pending specification',description:'Pack size, weight, storage and price to be confirmed.'},
- {id:'MFP-CHR-001',name:'Chapati Burger Rolls',category:'Processed Product',tier:'Chapati Roll',price:0,cost:0,unit:'pack',status:'Pending specification',description:'Pack size, weight, storage and price to be confirmed.'}
- ],
- customers:[],orders:[],production:[],inventory:[],deliveries:[],campaigns:[],expenses:[]
-};
-
+const initial={products:[
+{id:'MFP-BRG-001',name:'Economy Burger',category:'Finished Burger',tier:'Economy',price:2500,cost:0,unit:'piece',status:'Active',description:'Entry-level burger. Recipe and portion specification pending confirmation.'},
+{id:'MFP-BRG-002',name:'Classic Burger',category:'Finished Burger',tier:'Classic',price:5000,cost:0,unit:'piece',status:'Active',description:'Classic burger. Recipe and portion specification pending confirmation.'},
+{id:'MFP-BRG-003',name:'Double Burger',category:'Finished Burger',tier:'Double',price:10000,cost:0,unit:'piece',status:'Active',description:'Double burger. Recipe and portion specification pending confirmation.'},
+{id:'MFP-BRG-004',name:'Signature Burger',category:'Finished Burger',tier:'Signature',price:20000,cost:0,unit:'piece',status:'Active',description:'Signature range; price may be configured between TSh 20,000 and 25,000.'},
+{id:'MFP-BRG-005',name:'Grand Burger',category:'Finished Burger',tier:'Grand',price:35000,cost:0,unit:'piece',status:'Active',description:'Grand range; price may be configured between TSh 35,000 and 50,000.'},
+{id:'MFP-BEF-001',name:'Beef Patties',category:'Processed Product',tier:'Beef',price:0,cost:0,unit:'pack',status:'Pending specification',description:'Pack size, weight, storage and price to be confirmed.'},
+{id:'MFP-CHK-001',name:'Chicken Patties',category:'Processed Product',tier:'Chicken',price:0,cost:0,unit:'pack',status:'Pending specification',description:'Pack size, weight, storage and price to be confirmed.'},
+{id:'MFP-VEG-001',name:'Vegetable Patties',category:'Processed Product',tier:'Vegetable',price:0,cost:0,unit:'pack',status:'Pending specification',description:'Pack size, weight, storage and price to be confirmed.'},
+{id:'MFP-CHR-001',name:'Chapati Burger Rolls',category:'Processed Product',tier:'Chapati Roll',price:0,cost:0,unit:'pack',status:'Pending specification',description:'Pack size, weight, storage and price to be confirmed.'}
+],customers:[],orders:[],production:[],inventory:[],deliveries:[],campaigns:[],expenses:[],wholesaleAccounts:[],wholesaleRates:[],wholesalePayments:[]};
 let db;
-try{
- db=JSON.parse(localStorage.getItem(KEY))||structuredClone(initial);
-}catch(e){
- db=JSON.parse(JSON.stringify(initial));
-}
-
-function persist(){
- localStorage.setItem(KEY,JSON.stringify(db));
- render();
-}
-
-function esc(s){
- return String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function id(prefix){return prefix+'-'+Date.now().toString().slice(-8)}
-function sum(arr,fn){return arr.reduce((a,x)=>a+fn(x),0)}
-
-function status(s){
- let cls=['Completed','Delivered','Active','Paid','Dispatched','Received'].includes(s)?'green':
- ['Pending','Processing','Scheduled','Awaiting production'].includes(s)?'amber':
- ['Cancelled','Rejected','Overdue'].includes(s)?'red':'blue';
- return `<span class="status ${cls}">${esc(s)}</span>`;
-}
-
-const pages={
- dashboard:['Executive Command Centre','OVERVIEW'],
- products:['Product Master Catalogue','COMMERCIAL / PRODUCTS'],
- customers:['Customer Registry','COMMERCIAL / CUSTOMERS'],
- orders:['Sales & Orders','COMMERCIAL / ORDERS'],
- wholesale:['Wholesale Distribution Desk','COMMERCIAL / WHOLESALE'],
- marketing:['Marketing Centre','COMMERCIAL / MARKETING'],
- production:['Production Control','OPERATIONS / PRODUCTION'],
- inventory:['Inventory Management','OPERATIONS / INVENTORY'],
- distribution:['Distribution & Fleet Control','OPERATIONS / DISTRIBUTION'],
- finance:['Finance & Accounts','ADMINISTRATION / FINANCE'],
- reports:['Reports & Analytics','ADMINISTRATION / REPORTS'],
- settings:['Business Settings','ADMINISTRATION / SETTINGS']
-};
-
-let current='dashboard',modalSaveAction=null;
-
-function go(p){
- if(!pages[p])return;
- current=p;
- document.querySelectorAll('.navbtn').forEach(b=>
-  b.classList.toggle('active',b.dataset.page===p)
- );
- document.getElementById('sidebar').classList.remove('open');
- render();
-}
-
-document.querySelectorAll('.navbtn').forEach(b=>
- b.addEventListener('click',()=>go(b.dataset.page))
-);
-
-document.getElementById('menuBtn').onclick=()=>
- document.getElementById('sidebar').classList.toggle('open');
-
-function pageHead(title,desc,actions=''){
- return `<div class="pagehead"><div><h2>${title}</h2><p>${desc}</p></div><div class="actions">${actions}</div></div>`;
-}
-
-function kpi(label,value,note,icon){
- return `<div class="card kpi"><div class="kpi-top">${label}<span class="kpi-icon">${icon}</span></div><div class="kpi-value">${value}</div><div class="kpi-note">${note}</div></div>`;
-}
-
-function table(headers,rows,empty='No records have been entered yet.'){
- return `<div class="card tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}"><div class="empty"><strong>${empty}</strong>Use the action above to create the first record.</div></td></tr>`}</tbody></table></div>`;
-}
-
-function actionBtn(label,fn,cls='btn primary'){
- return `<button class="${cls}" onclick="${fn}">${label}</button>`;
-}
-
-function render(){
- const [title,crumb]=pages[current];
- document.getElementById('topTitle').textContent=title;
- document.getElementById('crumb').textContent=crumb;
- document.getElementById('content').innerHTML=views[current]();
-}
-
+try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch(e){db=JSON.parse(JSON.stringify(initial))}
+function ensureData(){for(const [k,v] of Object.entries(initial)){if(!Array.isArray(db[k]))db[k]=Array.isArray(v)?[]:v}db.customers.forEach(c=>{if(c.type==='Wholesale'&&!db.wholesaleAccounts.some(a=>a.customerId===c.id)){db.wholesaleAccounts.push({id:id('WAC'),customerId:c.id,status:c.status||'Active',terms:c.terms||'Prepayment',creditLimit:0,creditDays:0,createdAt:today(),legacy:true})}})}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(p){return p+'-'+Date.now().toString().slice(-8)+'-'+Math.floor(Math.random()*90+10)}
+function sum(a,f){return a.reduce((n,x)=>n+f(x),0)}
+function status(s){let c=['Completed','Delivered','Active','Paid','Dispatched','Received','Approved'].includes(s)?'green':['Pending','Processing','Scheduled','Awaiting production','Pending approval','Ready for dispatch'].includes(s)?'amber':['Cancelled','Rejected','Overdue','Suspended'].includes(s)?'red':'blue';return `<span class="status ${c}">${esc(s||'Not set')}</span>`}
+const pages={dashboard:['Executive Command Centre','OVERVIEW'],products:['Product Master Catalogue','COMMERCIAL / PRODUCTS'],customers:['Customer Registry','COMMERCIAL / CUSTOMERS'],orders:['Sales & Orders','COMMERCIAL / ORDERS'],wholesale:['Wholesale Distribution Desk','COMMERCIAL / WHOLESALE'],marketing:['Marketing Centre','COMMERCIAL / MARKETING'],production:['Production Control','OPERATIONS / PRODUCTION'],inventory:['Inventory Management','OPERATIONS / INVENTORY'],distribution:['Distribution & Fleet Control','OPERATIONS / DISTRIBUTION'],finance:['Finance & Accounts','ADMINISTRATION / FINANCE'],reports:['Reports & Analytics','ADMINISTRATION / REPORTS'],settings:['Business Settings','ADMINISTRATION / SETTINGS']};
+let current='dashboard',modalSaveAction=null,whTab='accounts';
+function go(p){if(!pages[p])return;current=p;document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function pageHead(t,d,a=''){return `<div class="pagehead"><div><h2>${t}</h2><p>${d}</p></div><div class="actions">${a}</div></div>`}
+function kpi(l,v,n,i){return `<div class="card kpi"><div class="kpi-top">${l}<span class="kpi-icon">${i}</span></div><div class="kpi-value">${v}</div><div class="kpi-note">${n}</div></div>`}
+function table(h,rows,empty='No records have been entered yet.'){return `<div class="card tablewrap"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${h.length}"><div class="empty"><strong>${empty}</strong>Use the action above to create the first record.</div></td></tr>`}</tbody></table></div>`}
+function actionBtn(l,f,c='btn primary'){return `<button class="${c}" onclick="${f}">${l}</button>`}
+function render(){const [t,c]=pages[current];document.getElementById('topTitle').textContent=t;document.getElementById('crumb').textContent=c;document.getElementById('content').innerHTML=views[current]()}
 const views={
-
- dashboard(){
-  const revenue=sum(db.orders.filter(o=>o.status!=='Cancelled'),o=>Number(o.total||0));
-  const pending=db.orders.filter(o=>!['Completed','Delivered','Cancelled'].includes(o.status)).length;
-  const wholesale=db.customers.filter(c=>c.type==='Wholesale').length;
-  const low=db.inventory.filter(x=>Number(x.qty)<=Number(x.reorder)).length;
-  const recent=[...db.orders].slice(-5).reverse().map(o=>`<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.customerName)}</td><td>${esc(o.type)}</td><td>${money(o.total)}</td><td>${status(o.status)}</td></tr>`);
-
-  const welcomeStory=`
-  <section style="margin:0 0 18px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#102b46 0%,#1c4962 58%,#76502c 100%);color:#fff;box-shadow:0 12px 32px #102b4622">
-   <div style="padding:clamp(22px,4vw,38px);max-width:1050px">
-    <div style="font-size:10px;letter-spacing:2.4px;font-weight:800;color:#f2c982;margin-bottom:12px">WELCOME TO MAI FOOD PROCESSING</div>
-    <h2 style="font-family:Georgia,serif;font-size:clamp(27px,4vw,42px);line-height:1.12;margin:0 0 15px;max-width:820px;color:#fff">Good food brings people together. Make your next gathering a burger occasion.</h2>
-    <p style="font-size:15px;line-height:1.85;color:#f1f4f6;max-width:900px;margin:0">Welcome to MAI FOOD PROCESSING, your Dar es Salaam food partner for burger patties, convenient chapati burger rolls and practical food solutions for everyday meals, office lunches, family occasions, restaurants and celebrations. Whether you are planning a quick meal at home, feeding a team at work or sourcing products for your food business, we want ordering to feel straightforward, dependable and worth looking forward to.</p>
-   </div>
-   <div style="background:#ffffff12;border-top:1px solid #ffffff25;padding:18px clamp(22px,4vw,38px);display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;color:#f5dfb7;font-weight:800">OUR PRODUCT RANGE</span><span style="border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:12px">Beef patties</span><span style="border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:12px">Chicken patties</span><span style="border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:12px">Vegetable patties</span><span style="border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:12px">Chapati burger rolls</span></div>
-  </section>
-  <section class="card" style="margin-bottom:18px"><div class="cardbody" style="padding:clamp(18px,3vw,30px)"><div style="max-width:1000px">
-   <div style="font-size:10px;letter-spacing:1.8px;color:#9a6b2e;font-weight:800;margin-bottom:8px">THE FOOD. THE CRAFT. THE EXPERIENCE.</div>
-   <h3 style="font-family:Georgia,serif;font-size:25px;line-height:1.25;margin:0 0 12px;color:#18334b">A burger experience starts long before the first bite.</h3>
-   <p style="font-size:13px;line-height:1.9;color:#526171">A memorable burger is built around balance: a satisfying patty, a properly heated cooking surface, fresh accompaniments, a soft roll or bread, and a combination of textures that makes every mouthful enjoyable. The patty is the heart of the experience. It should be handled carefully, cooked thoroughly and served in a way that allows its character to come through. At home, in a restaurant kitchen or at a catered event, thoughtful preparation turns a simple burger into a meal people want to share.</p>
-   <h4 style="font-size:15px;margin:21px 0 7px;color:#18334b">Choose the flavour that suits your table</h4>
-   <p style="font-size:13px;line-height:1.9;color:#526171"><b>Beef patties</b> are a classic choice for customers who enjoy a rich, savoury burger. Serve a thoroughly cooked beef patty in a burger bun or chapati roll, then add crisp vegetables and a sauce or condiment of your choice. Cheese, where desired, can add a creamy finish. Keep the additions balanced so that the patty remains the centre of the meal.</p>
-   <p style="font-size:13px;line-height:1.9;color:#526171"><b>Chicken patties</b> offer a versatile option for family meals, lunch service and party menus. Pair them with fresh vegetables, tomato, a suitable sauce and a soft bread or chapati roll. Cook chicken patties completely through before serving; never serve poultry that is undercooked.</p>
-   <p style="font-size:13px;line-height:1.9;color:#526171"><b>Vegetable patties</b> give customers a meat-free choice and make it easier to plan a menu for a mixed group. Serve them with fresh salad ingredients and a complementary sauce, or include them in a chapati burger roll for a convenient handheld meal. Customers with specific dietary needs should confirm the ingredients and preparation arrangements before ordering.</p>
-   <p style="font-size:13px;line-height:1.9;color:#526171"><b>Chapati burger rolls</b> bring a familiar East African favourite into a burger-style format. They are a convenient option for a quick lunch, a family snack table or a food-service menu. Add a suitable patty and chosen accompaniments, roll securely, and serve while warm.</p>
-   <h4 style="font-size:15px;margin:21px 0 7px;color:#18334b">From preparation to the plate</h4>
-   <p style="font-size:13px;line-height:1.9;color:#526171">Good food handling matters as much as flavour. Keep raw products appropriately chilled or frozen according to their storage instructions, separate raw meat and poultry from ready-to-eat foods, wash hands and utensils between tasks, and use clean preparation surfaces. Cook patties according to their product-specific food-safety requirements; use a food thermometer where appropriate rather than relying only on colour. Once cooked, serve promptly and keep food at safe holding temperatures. These disciplines help protect everyone around your table.</p>
-   <h4 style="font-size:15px;margin:21px 0 7px;color:#18334b">For families, offices, restaurants and celebrations</h4>
-   <p style="font-size:13px;line-height:1.9;color:#526171">For a household, choose a quantity that suits the number of people eating and consider offering more than one patty variety. For offices, plan portions around the number of colleagues and arrange a delivery time that fits the lunch break. For birthdays, meetings and private celebrations, request an event quantity in advance so production and delivery can be planned. Restaurants, cafés, caterers and resellers can enquire about wholesale quantities and repeat-order arrangements. Larger orders—whether 50, 100 or more pieces—should be confirmed with the team in advance, including product mix, availability, packaging, collection or delivery arrangements and the agreed price.</p>
-   <h4 style="font-size:15px;margin:21px 0 7px;color:#18334b">A simple way to order</h4>
-   <p style="font-size:13px;line-height:1.9;color:#526171">Browse the product catalogue, select the patty or chapati burger roll you want, and tell us how many pieces you need. Let us know whether the order is for your home, office, restaurant, wholesale resale or an event. Share your delivery area in Dar es Salaam and your preferred date and time. Our team can then confirm availability, the applicable price and delivery arrangements before the order is accepted. Advance notice is recommended for large or recurring orders.</p>
-   <div style="margin-top:22px;padding:17px 19px;border-left:4px solid #c89b53;background:#fbf7ef;border-radius:0 12px 12px 0"><b style="display:block;color:#18334b;font-size:14px;margin-bottom:5px">Your table. Your occasion. Your choice.</b><span style="font-size:13px;line-height:1.8;color:#596575">From a simple family meal to a restaurant supply order or a celebration for a crowd, MAI FOOD PROCESSING is here to help you plan the food order that fits. Contact us to discuss quantities, product availability and delivery arrangements in Dar es Salaam.</span></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a href="https://wa.me/255766035086?text=Hello%20MAI%20FOOD%20PROCESSING%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20products." target="_blank" rel="noopener" style="display:inline-block;background:#176b50;color:white;text-decoration:none;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:800">Enquire on WhatsApp</a><a href="https://www.instagram.com/maifoodprocessing/" target="_blank" rel="noopener" style="display:inline-block;background:#f1eee8;color:#18334b;text-decoration:none;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:800">Visit Instagram</a></div>
-   <p style="font-size:10px;line-height:1.7;color:#8a929c;margin:16px 0 0">Product descriptions are introductory. Confirm current ingredients, allergens, storage instructions, cooking directions, pack sizes, prices and availability with MAI FOOD PROCESSING before purchase. This introduction does not represent a verified ingredient formulation, specific house recipe or dietary certification.</p>
-  </div></div></section>`;
-
-  return pageHead('Business overview','A consolidated view of MAI FOOD PROCESSING operations across Dar es Salaam.',actionBtn('＋ New order',"openOrder()")+' '+actionBtn('＋ Register customer',"openCustomer()",'btn'))+
-  welcomeStory+
-  `<div class="grid kpis">${kpi('Recorded order value',money(revenue),'Cumulative non-cancelled orders','TSh')}${kpi('Orders requiring action',pending,'Not yet completed or delivered','▣')}${kpi('Wholesale accounts',wholesale,'Registered wholesale customers','▥')}${kpi('Low-stock alerts',low,'Items at or below reorder level','!')}</div>
-  <div class="grid cols"><div class="card"><div class="cardhead"><h3>Recent orders</h3><button class="btn small" onclick="go('orders')">View all</button></div>${table(['Order','Customer','Channel','Order value','Status'],recent)}</div>
-  <div class="card"><div class="cardhead"><h3>Commercial channels</h3><span class="smalltext">Dar es Salaam</span></div><div class="cardbody"><div class="barlist">${[['Retail',db.orders.filter(x=>x.type==='Retail').length],['Corporate',db.orders.filter(x=>x.type==='Corporate').length],['Wholesale',db.orders.filter(x=>x.type==='Wholesale').length],['Events',db.orders.filter(x=>x.type==='Events').length]].map(([n,v])=>`<div class="barrow"><span>${n}</span><div class="track"><div class="fill" style="width:${Math.min(100,v*12)}%"></div></div><b>${v}</b></div>`).join('')}</div><hr><div class="notice">Product recipes, processed-product pack sizes, wholesale rates and delivery charges remain configurable pending business confirmation.</div></div></div></div>
-  <div class="card" style="margin-top:15px"><div class="cardhead"><h3>Quick access</h3><span class="smalltext">Operational workspaces</span></div><div class="cardbody"><div class="quickgrid">${[['▤','Product catalogue','products'],['▥','Wholesale desk','wholesale'],['⚙','Production','production'],['⇢','Distribution','distribution']].map(x=>`<button class="quick" onclick="go('${x[2]}')"><span>${x[0]}</span><b>${x[1]}</b></button>`).join('')}</div></div></div>
-  <div class="footer-note">Dashboard figures are calculated from records entered into this browser. They are not live cloud data.</div>`;
- },
-
- products(){
-  const rows=db.products.map(p=>`<tr><td><b>${esc(p.id)}</b></td><td>${esc(p.name)}<div class="smalltext">${esc(p.description)}</div></td><td>${esc(p.category)}</td><td>${esc(p.tier)}</td><td>${p.price?money(p.price):'Not configured'}</td><td>${p.cost?money(p.cost):'Not configured'}</td><td>${status(p.status)}</td><td><button class="btn small" onclick="editProduct('${p.id}')">Edit</button></td></tr>`);
-  return pageHead('Product Master Catalogue','One controlled catalogue for finished burgers and processed food products.',actionBtn('＋ Add product',"openProduct()"))+
-  `<div class="notice" style="margin-bottom:14px">The visible Instagram product range is represented: beef patties, chicken patties, vegetable patties and chapati burger rolls. Pack sizes, weights, recipes and selling prices have not been assumed.</div>
-  <div class="toolbar"><div class="search"><span>⌕</span><input id="productSearch" placeholder="Search product name or code..." oninput="filterTable('productSearch','productTable')"></div><select id="productFilter" onchange="filterProductCategory()"><option value="">All categories</option><option>Finished Burger</option><option>Processed Product</option></select></div>
-  <div id="productTable">${table(['SKU','Product','Product group','Tier','Retail price','Unit cost','Status','Action'],rows)}</div>`;
- },
-
- customers(){
-  const rows=db.customers.map(c=>`<tr><td><b>${esc(c.name)}</b><div class="smalltext">${esc(c.business||'')}</div></td><td>${esc(c.type)}</td><td>${esc(c.phone||'—')}</td><td>${esc(c.area||'—')}</td><td>${esc(c.terms||'Prepayment')}</td><td>${status(c.status||'Active')}</td><td><button class="btn small" onclick="editCustomer('${c.id}')">Edit</button></td></tr>`);
-  return pageHead('Customer Registry','Register households, corporate buyers, restaurants, event clients and distribution partners.',actionBtn('＋ Register customer',"openCustomer()"))+
-  `<div class="toolbar"><div class="search"><span>⌕</span><input id="customerSearch" placeholder="Search customer, business or phone..." oninput="filterTable('customerSearch','customerTable')"></div><select id="customerFilter" onchange="filterCustomerType()"><option value="">All customer types</option>${['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'].map(x=>`<option>${x}</option>`).join('')}</select></div><div id="customerTable">${table(['Customer / Business','Type','Telephone','Delivery area','Payment terms','Status','Action'],rows)}</div>`;
- },
-
- orders(){
-  const rows=[...db.orders].reverse().map(o=>`<tr><td><b>${esc(o.id)}</b><div class="smalltext">${esc(o.date)}</div></td><td>${esc(o.customerName)}</td><td>${esc(o.type)}</td><td>${esc(o.productName)} × ${o.qty}</td><td>${money(o.total)}</td><td>${status(o.status)}</td><td><button class="btn small" onclick="editOrderStatus('${o.id}')">Update</button></td></tr>`);
-  return pageHead('Sales & Orders','Capture retail, corporate, event and wholesale orders in one order register.',actionBtn('＋ Create order',"openOrder()"))+
-  `<div class="grid kpis">${kpi('Total orders',db.orders.length,'All recorded channels','▣')}${kpi('Order value',money(sum(db.orders,o=>Number(o.total||0))),'Before expenses and adjustments','TSh')}${kpi('Pending',db.orders.filter(o=>!['Completed','Delivered','Cancelled'].includes(o.status)).length,'Requires operational action','◷')}${kpi('Delivered',db.orders.filter(o=>['Delivered','Completed'].includes(o.status)).length,'Confirmed completed orders','✓')}</div>${table(['Order reference','Date','Customer','Channel','Product / quantity','Total','Status','Action'],rows)}`;
- },
-
- wholesale(){
-  const cs=db.customers.filter(c=>c.type==='Wholesale');
-  const os=db.orders.filter(o=>o.type==='Wholesale');
-  const rows=cs.map(c=>`<tr><td><b>${esc(c.business||c.name)}</b></td><td>${esc(c.name)}</td><td>${esc(c.phone||'—')}</td><td>${esc(c.area||'—')}</td><td>${esc(c.terms||'Prepayment')}</td><td>${status(c.status||'Active')}</td></tr>`);
-  return pageHead('Wholesale Distribution Desk','Manage restaurant, café, hotel and reseller accounts, negotiated rates and recurring supply.',actionBtn('＋ Wholesale order',"openOrder('Wholesale')")+' '+actionBtn('＋ Wholesale account',"openCustomer('Wholesale')",'btn'))+
-  `<div class="grid kpis">${kpi('Wholesale accounts',cs.length,'Registered trade customers','▥')}${kpi('Wholesale orders',os.length,'Orders placed through this channel','▣')}${kpi('Wholesale order value',money(sum(os,o=>o.total)),'Recorded sales value','TSh')}${kpi('Awaiting fulfilment',os.filter(o=>!['Delivered','Completed','Cancelled'].includes(o.status)).length,'Production or dispatch pending','⇢')}</div>
-  <div class="notice" style="margin-bottom:14px">Wholesale rates must be approved per product and customer agreement. The system does not automatically apply an unverified discount.</div>
-  <div class="card"><div class="cardhead"><h3>Registered wholesale accounts</h3><span class="smalltext">${cs.length} accounts</span></div>${table(['Business','Contact person','Telephone','Area','Payment terms','Status'],rows)}</div>`;
- },
-
- marketing(){
-  const rows=db.campaigns.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.channel)}</td><td>${esc(c.audience)}</td><td>${esc(c.start||'—')}</td><td>${status(c.status)}</td><td><button class="btn small" onclick="deleteRecord('campaigns','${c.id}')">Delete</button></td></tr>`);
-  return pageHead('Marketing Centre','Manage brand campaigns, business prospects, customer acquisition and promotional activity.',actionBtn('＋ New campaign',"openCampaign()"))+
-  `<div class="grid cols"><div class="card"><div class="cardhead"><h3>Official digital channels</h3></div><div class="cardbody"><p><b>Instagram</b><br><a class="contactlink" href="https://www.instagram.com/maifoodprocessing/" target="_blank" rel="noopener">@maifoodprocessing ↗</a></p><p><b>Business telephone</b><br><a class="contactlink" href="tel:+255766035086">+255 766 035 086</a></p><p><b>WhatsApp</b><br><a class="contactlink" href="https://wa.me/255766035086" target="_blank" rel="noopener">Open business chat ↗</a></p><p class="smalltext">WhatsApp link is generated from the published telephone number; WhatsApp Business activation has not been independently verified.</p></div></div>
-  <div class="card"><div class="cardhead"><h3>Campaign planning</h3></div><div class="cardbody"><p class="muted">Plan promotions for retail customers, corporate offices, restaurants and event organisers.</p><div class="notice">Do not send bulk marketing messages without appropriate customer consent and opt-out controls.</div></div></div></div>
-  <div style="margin-top:15px">${table(['Campaign','Channel','Target audience','Start date','Status','Action'],rows)}</div>`;
- },
-
- production(){
-  const rows=db.production.slice().reverse().map(p=>`<tr><td><b>${esc(p.id)}</b></td><td>${esc(p.date)}</td><td>${esc(p.product)}</td><td>${esc(p.qty)} ${esc(p.unit||'units')}</td><td>${esc(p.batch||'—')}</td><td>${status(p.status)}</td></tr>`);
-  return pageHead('Production Control','Plan and record production batches, quantities, batch references and quality status.',actionBtn('＋ Record production',"openProduction()"))+
-  `<div class="notice" style="margin-bottom:14px">Production records are operational logs. Define validated recipes, ingredient specifications, safe handling, storage temperatures and shelf-life controls before commercial production.</div>
-  <div class="grid kpis">${kpi('Production batches',db.production.length,'Recorded batches','⚙')}${kpi('Units recorded',sum(db.production,p=>Number(p.qty||0)),'Across all recorded batches','▤')}${kpi('In progress',db.production.filter(p=>p.status==='In progress').length,'Active production records','◷')}${kpi('Completed',db.production.filter(p=>p.status==='Completed').length,'Completed batch records','✓')}</div>${table(['Batch reference','Date','Product','Quantity','Batch / lot','Status'],rows)}`;
- },
-
- inventory(){
-  const rows=db.inventory.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.category)}</td><td>${esc(x.qty)} ${esc(x.unit)}</td><td>${esc(x.reorder)} ${esc(x.unit)}</td><td>${Number(x.qty)<=Number(x.reorder)?'<span class="status red">Reorder required</span>':'<span class="status green">Within level</span>'}</td><td><button class="btn small" onclick="editStock('${x.id}')">Adjust</button></td></tr>`);
-  return pageHead('Inventory Management','Track ingredients, packaging, processed products and stock replenishment.',actionBtn('＋ Add stock item',"openStock()"))+
-  `<div class="grid kpis">${kpi('Stock items',db.inventory.length,'Registered inventory records','▦')}${kpi('Reorder alerts',db.inventory.filter(x=>Number(x.qty)<=Number(x.reorder)).length,'At or below reorder level','!')}${kpi('Inventory value',money(sum(db.inventory,x=>Number(x.qty)*Number(x.cost||0))),'Based on entered unit costs','TSh')}${kpi('Stock adjustments',db.inventory.filter(x=>x.updated).length,'Items with adjustment history','↻')}</div>${table(['Stock item','Category','Available quantity','Reorder level','Stock status','Action'],rows)}`;
- },
-
- distribution(){
-  const rows=db.deliveries.slice().reverse().map(d=>`<tr><td><b>${esc(d.id)}</b></td><td>${esc(d.orderId||'—')}</td><td>${esc(d.destination)}</td><td>${esc(d.area)}</td><td>${esc(d.rider||'Unassigned')}</td><td>${esc(d.date)}</td><td>${status(d.status)}</td><td><button class="btn small" onclick="editDelivery('${d.id}')">Update</button></td></tr>`);
-  return pageHead('Distribution & Fleet Control','Coordinate Dar es Salaam delivery assignments, riders, territories and proof of delivery.',actionBtn('＋ Create dispatch',"openDelivery()"))+
-  `<div class="grid kpis">${kpi('Dispatch records',db.deliveries.length,'Recorded deliveries','⇢')}${kpi('In transit',db.deliveries.filter(d=>d.status==='Dispatched').length,'Currently dispatched','🚚')}${kpi('Delivered',db.deliveries.filter(d=>d.status==='Delivered').length,'Confirmed deliveries','✓')}${kpi('Unassigned',db.deliveries.filter(d=>!d.rider).length,'Require rider allocation','!')}</div>
-  <div class="notice" style="margin-bottom:14px">Initial service territory is Dar es Salaam only. Delivery charges and service zones must be configured from verified operating costs; no automatic distance or delivery fee is assumed.</div>
-  <div class="card"><div class="cardhead"><h3>Dar es Salaam territory framework</h3></div><div class="cardbody"><div class="quickgrid">${['Kinondoni','Ubungo','Ilala','Temeke','Kigamboni','Mbezi Beach / North-West'].map(x=>`<div class="quick"><span>⌖</span><b>${x}</b></div>`).join('')}</div></div></div><div style="margin-top:15px">${table(['Dispatch','Order','Destination','Territory','Rider / vehicle','Dispatch date','Status','Action'],rows)}</div>`;
- },
-
- finance(){
-  const sales=sum(db.orders.filter(o=>o.status!=='Cancelled'),o=>Number(o.total||0));
-  const expenses=sum(db.expenses,e=>Number(e.amount||0));
-  const paid=sum(db.orders.filter(o=>o.payment==='Paid'),o=>Number(o.total||0));
-  const rows=db.expenses.slice().reverse().map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.description)}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td></tr>`);
-  return pageHead('Finance & Accounts','Monitor recorded sales, payment status and operating expenses.',actionBtn('＋ Record expense',"openExpense()"))+
-  `<div class="grid kpis">${kpi('Recorded sales',money(sales),'Non-cancelled orders','TSh')}${kpi('Payments marked paid',money(paid),'Order payment status','✓')}${kpi('Recorded expenses',money(expenses),'Expenses entered manually','TSh')}${kpi('Sales less recorded expenses',money(sales-expenses),'Not a verified net profit figure','∑')}</div>
-  <div class="notice" style="margin-bottom:14px">This is an operational record, not a statutory accounting system. Taxes, payroll, supplier liabilities, depreciation and full cost allocation are not yet implemented.</div>${table(['Date','Expense description','Category','Amount'],rows)}`;
- },
-
- reports(){
-  const channels=['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'];
-  const data=channels.map(c=>[c,db.orders.filter(o=>o.type===c).length,sum(db.orders.filter(o=>o.type===c),o=>Number(o.total||0))]);
-  return pageHead('Reports & Analytics','Review commercial activity and export operational records for further analysis.',actionBtn('↓ Export all data',"exportData()")+' '+actionBtn('↓ Export orders',"exportOrders()",'btn'))+
-  `<div class="card"><div class="cardhead"><h3>Sales by customer channel</h3><span class="smalltext">Based on saved orders</span></div>${table(['Channel','Order count','Recorded order value'],data.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${money(x[2])}</td></tr>`))}</div>
-  <div class="grid two" style="margin-top:15px"><div class="card"><div class="cardhead"><h3>Product catalogue coverage</h3></div><div class="cardbody"><p><b>${db.products.length}</b> registered product records</p><p class="muted">Finished burgers: ${db.products.filter(p=>p.category==='Finished Burger').length}</p><p class="muted">Processed products: ${db.products.filter(p=>p.category==='Processed Product').length}</p></div></div><div class="card"><div class="cardhead"><h3>Customer coverage</h3></div><div class="cardbody"><p><b>${db.customers.length}</b> registered customers</p><p class="muted">Wholesale accounts: ${db.customers.filter(c=>c.type==='Wholesale').length}</p><p class="muted">Corporate accounts: ${db.customers.filter(c=>c.type==='Corporate').length}</p></div></div></div>`;
- },
-
- settings(){
-  return pageHead('Business Settings','Official identity, contact channels, operating scope and local data management.')+
-  `<div class="grid cols"><div class="card"><div class="cardhead"><h3>Official business profile</h3></div><div class="cardbody"><p><b>Business name</b><br>MAI FOOD PROCESSING</p><p><b>Instagram</b><br><a class="contactlink" href="https://www.instagram.com/maifoodprocessing/" target="_blank" rel="noopener">@maifoodprocessing</a></p><p><b>Published business telephone</b><br><a href="tel:+255766035086">+255 766 035 086</a></p><p><b>WhatsApp contact link</b><br><a class="contactlink" href="https://wa.me/255766035086" target="_blank" rel="noopener">https://wa.me/255766035086</a></p><p><b>Initial market</b><br>Dar es Salaam Region, Tanzania</p><p><b>Delivery message on Instagram</b><br>Delivery advertised as available; detailed zones and charges pending configuration.</p></div></div>
-  <div class="card"><div class="cardhead"><h3>Data management</h3></div><div class="cardbody"><p class="muted">Records are stored in this browser using local storage. They do not automatically synchronise across phones or staff devices.</p><button class="btn primary" onclick="exportData()">Export backup (JSON)</button><hr><button class="btn" onclick="document.getElementById('importFile').click()">Import backup (JSON)</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"><hr><button class="btn danger" onclick="resetData()">Reset application data</button></div></div></div>
-  <div class="contactbox" style="margin-top:15px"><div class="muted">OFFICIAL CUSTOMER CONTACT</div><h2 style="margin:5px 0 8px">+255 766 035 086</h2><a class="contactlink" href="https://wa.me/255766035086" target="_blank" rel="noopener">Open WhatsApp conversation ↗</a><p class="muted" style="font-size:11px;margin-bottom:0">Telephone number extracted from the Instagram business profile. WhatsApp account availability must be confirmed by the business.</p></div>
-  <div class="footer-note">Application build: MAI Food Processing Enterprise System · Initial Dar es Salaam scope · Local prototype.</div>`;
- }
+dashboard(){let revenue=sum(db.orders.filter(o=>o.status!=='Cancelled'),o=>+o.total||0),pending=db.orders.filter(o=>!['Completed','Delivered','Cancelled'].includes(o.status)).length,wh=db.wholesaleAccounts.length,low=db.inventory.filter(x=>+x.qty<=+x.reorder).length;let recent=db.orders.slice(-5).reverse().map(o=>`<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.customerName)}</td><td>${esc(o.type)}</td><td>${money(o.total)}</td><td>${status(o.status)}</td></tr>`);return pageHead('Business overview','A consolidated view of MAI FOOD PROCESSING operations across Dar es Salaam.',actionBtn('＋ New order','openOrder()')+' '+actionBtn('＋ Register customer','openCustomer()','btn'))+`<section style="margin:0 0 18px;border-radius:20px;background:linear-gradient(135deg,#102b46,#1c4962 58%,#76502c);color:#fff;padding:clamp(22px,4vw,38px)"><div style="font-size:10px;letter-spacing:2px;color:#f2c982;font-weight:800">WELCOME TO MAI FOOD PROCESSING</div><h2 style="font-family:Georgia,serif;font-size:clamp(26px,4vw,40px);line-height:1.15;margin:12px 0">Good food brings people together. Make your next gathering a burger occasion.</h2><p style="line-height:1.85;color:#f1f4f6;max-width:900px">Welcome to MAI FOOD PROCESSING, your Dar es Salaam food partner for burger patties, convenient chapati burger rolls and practical food solutions for everyday meals, office lunches, family occasions, restaurants and celebrations. Contact the team to confirm product availability, prices and delivery arrangements.</p><div style="border-top:1px solid #ffffff33;padding-top:14px;color:#f5dfb7">OUR PRODUCT RANGE · Beef patties · Chicken patties · Vegetable patties · Chapati burger rolls</div></section><div class="grid kpis">${kpi('Recorded order value',money(revenue),'Cumulative non-cancelled orders','TSh')}${kpi('Orders requiring action',pending,'Not yet completed or delivered','▣')}${kpi('Wholesale accounts',wh,'Accounts linked to Customer Registry','▥')}${kpi('Low-stock alerts',low,'At or below reorder level','!')}</div><div class="grid cols"><div class="card"><div class="cardhead"><h3>Recent orders</h3><button class="btn small" onclick="go('orders')">View all</button></div>${table(['Order','Customer','Channel','Order value','Status'],recent)}</div><div class="card"><div class="cardhead"><h3>Commercial channels</h3></div><div class="cardbody"><div class="barlist">${['Retail','Corporate','Wholesale','Events'].map(n=>{let v=db.orders.filter(x=>x.type===n).length;return `<div class="barrow"><span>${n}</span><div class="track"><div class="fill" style="width:${Math.min(100,v*12)}%"></div></div><b>${v}</b></div>`}).join('')}</div><hr><div class="notice">Recipes, pack specifications, wholesale rates and delivery charges remain configurable pending business confirmation.</div></div></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h3>Quick access</h3></div><div class="cardbody"><div class="quickgrid">${[['▤','Product catalogue','products'],['▥','Wholesale desk','wholesale'],['⚙','Production','production'],['⇢','Distribution','distribution']].map(x=>`<button class="quick" onclick="go('${x[2]}')"><span>${x[0]}</span><b>${x[1]}</b></button>`).join('')}</div></div></div><div class="footer-note">Dashboard figures are calculated from records saved in this browser; they are not live cloud data.</div>`},
+products(){let rows=db.products.map(p=>`<tr><td><b>${esc(p.id)}</b></td><td>${esc(p.name)}<div class="smalltext">${esc(p.description)}</div></td><td>${esc(p.category)}</td><td>${esc(p.tier)}</td><td>${p.price?money(p.price):'Not configured'}</td><td>${p.cost?money(p.cost):'Not configured'}</td><td>${status(p.status)}</td><td><button class="btn small" onclick="editProduct('${p.id}')">Edit</button></td></tr>`);return pageHead('Product Master Catalogue','One controlled catalogue for finished burgers and processed food products.',actionBtn('＋ Add product','openProduct()'))+`<div class="notice">Product recipes, pack sizes, weights and prices are not assumed. Confirm specifications before commercial production.</div>${table(['SKU','Product','Product group','Tier','Retail price','Unit cost','Status','Action'],rows)}`},
+customers(){let rows=db.customers.map(c=>`<tr><td><b>${esc(c.name)}</b><div class="smalltext">${esc(c.business||'')}</div></td><td>${esc(c.type)}</td><td>${esc(c.phone||'—')}</td><td>${esc(c.area||'—')}</td><td>${esc(c.terms||'Prepayment')}</td><td>${status(c.status||'Active')}</td><td>${db.wholesaleAccounts.some(a=>a.customerId===c.id)?'<span class="status blue">Wholesale account</span>':''} <button class="btn small" onclick="editCustomer('${c.id}')">Edit</button></td></tr>`);return pageHead('Customer Registry','The central register for all households, businesses, corporate buyers and trade customers.',actionBtn('＋ Register customer','openCustomer()'))+`<div class="toolbar"><input id="customerSearch" placeholder="Search customer, business or phone" oninput="filterTable('customerSearch','customerTable')"><select id="customerFilter" onchange="filterCustomerType()"><option value="">All customer types</option>${['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'].map(x=>`<option>${x}</option>`).join('')}</select></div><div id="customerTable">${table(['Customer / Business','Type','Telephone','Delivery area','Payment terms','Status','Wholesale / action'],rows)}</div>`},
+orders(){let rows=[...db.orders].reverse().map(o=>`<tr><td><b>${esc(o.id)}</b><div class="smalltext">${esc(o.date)}</div></td><td>${esc(o.customerName)}</td><td>${esc(o.type)}</td><td>${esc(o.productName)} × ${o.qty}</td><td>${money(o.total)}</td><td>${status(o.status)}</td><td><button class="btn small" onclick="editOrderStatus('${o.id}')">Update</button></td></tr>`);return pageHead('Sales & Orders','Capture retail, corporate, event and wholesale orders in one order register.',actionBtn('＋ Create order','openOrder()'))+`<div class="grid kpis">${kpi('Total orders',db.orders.length,'All channels','▣')}${kpi('Order value',money(sum(db.orders,o=>+o.total||0)),'Recorded sales value','TSh')}${kpi('Pending',db.orders.filter(o=>!['Completed','Delivered','Cancelled'].includes(o.status)).length,'Requires action','◷')}${kpi('Delivered',db.orders.filter(o=>['Delivered','Completed'].includes(o.status)).length,'Completed orders','✓')}</div>${table(['Order reference','Date','Customer','Channel','Product / quantity','Total','Status','Action'],rows)}`},
+wholesale(){let accounts=db.wholesaleAccounts,os=db.orders.filter(o=>o.type==='Wholesale'),outstanding=sum(os.filter(o=>o.status!=='Cancelled'),o=>Math.max(0,(+o.total||0)-paidForOrder(o.id)));let nav=[['accounts','1. Accounts'],['pricing','2. Negotiated pricing'],['orders','3. Wholesale orders'],['fulfilment','4. Fulfilment & dispatch'],['payments','5. Payments & statements'],['reports','6. Performance reports']];let body=wholesaleViews[whTab]();return pageHead('Wholesale Distribution Desk','Six connected work areas for restaurant, café, hotel, caterer and reseller accounts.',actionBtn('＋ Create wholesale order','openWholesaleOrder()'))+`<div class="grid kpis">${kpi('Wholesale accounts',accounts.length,'Linked Customer Registry records','▥')}${kpi('Wholesale orders',os.length,'Orders in this channel','▣')}${kpi('Wholesale sales',money(sum(os,o=>+o.total||0)),'Recorded order value','TSh')}${kpi('Outstanding balance',money(outstanding),'Calculated from posted payments','◷')}</div><div class="tabs">${nav.map(([k,l])=>`<button class="tab ${whTab===k?'active':''}" onclick="setWhTab('${k}')">${l}</button>`).join('')}</div>${body}<div class="footer-note">Wholesale account, pricing and payment data are stored locally in this browser. This prototype does not provide multi-device synchronisation, bank verification or automated credit approval.</div>`},
+marketing(){let rows=db.campaigns.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.channel)}</td><td>${esc(c.audience)}</td><td>${esc(c.start||'—')}</td><td>${status(c.status)}</td><td><button class="btn small" onclick="deleteRecord('campaigns','${c.id}')">Delete</button></td></tr>`);return pageHead('Marketing Centre','Manage brand campaigns, customer acquisition and promotional activity.',actionBtn('＋ New campaign','openCampaign()'))+`<div class="card"><div class="cardbody"><b>Instagram</b><p><a class="contactlink" href="https://www.instagram.com/maifoodprocessing/" target="_blank" rel="noopener">@maifoodprocessing ↗</a></p><b>Business telephone</b><p>+255 766 035 086</p><b>WhatsApp link</b><p><a href="https://wa.me/255766035086">Open business chat ↗</a></p></div></div><div style="margin-top:15px">${table(['Campaign','Channel','Target audience','Start date','Status','Action'],rows)}</div>`},
+production(){let rows=db.production.slice().reverse().map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.date)}</td><td>${esc(p.product)}</td><td>${esc(p.qty)} ${esc(p.unit||'units')}</td><td>${esc(p.batch||'—')}</td><td>${status(p.status)}</td></tr>`);return pageHead('Production Control','Plan and record production batches, quantities, batch references and quality status.',actionBtn('＋ Record production','openProduction()'))+`<div class="notice">Production records are operational logs. Validate recipes, ingredient specifications, food safety, storage and shelf-life controls before commercial production.</div>${table(['Batch reference','Date','Product','Quantity','Batch / lot','Status'],rows)}`},
+inventory(){let rows=db.inventory.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${esc(x.qty)} ${esc(x.unit)}</td><td>${esc(x.reorder)} ${esc(x.unit)}</td><td>${+x.qty<=+x.reorder?status('Reorder required'):status('Within level')}</td><td><button class="btn small" onclick="editStock('${x.id}')">Adjust</button></td></tr>`);return pageHead('Inventory Management','Track ingredients, packaging, processed products and stock replenishment.',actionBtn('＋ Add stock item','openStock()'))+table(['Stock item','Category','Available quantity','Reorder level','Stock status','Action'],rows)},
+distribution(){let rows=db.deliveries.slice().reverse().map(d=>`<tr><td>${esc(d.id)}</td><td>${esc(d.orderId||'—')}</td><td>${esc(d.destination)}</td><td>${esc(d.area)}</td><td>${esc(d.rider||'Unassigned')}</td><td>${esc(d.date)}</td><td>${status(d.status)}</td><td><button class="btn small" onclick="editDelivery('${d.id}')">Update</button></td></tr>`);return pageHead('Distribution & Fleet Control','Coordinate Dar es Salaam delivery assignments, riders, territories and proof of delivery.',actionBtn('＋ Create dispatch','openDelivery()'))+`<div class="notice">Initial service territory is Dar es Salaam. Delivery charges and zones must be configured from verified operating costs.</div>${table(['Dispatch','Order','Destination','Territory','Rider / vehicle','Dispatch date','Status','Action'],rows)}`},
+finance(){let sales=sum(db.orders.filter(o=>o.status!=='Cancelled'),o=>+o.total||0),expenses=sum(db.expenses,e=>+e.amount||0),paid=sum(db.orders,o=>paidForOrder(o.id));let rows=db.expenses.slice().reverse().map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.description)}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td></tr>`);return pageHead('Finance & Accounts','Monitor recorded sales, wholesale receipts and operating expenses.',actionBtn('＋ Record expense','openExpense()'))+`<div class="grid kpis">${kpi('Recorded sales',money(sales),'Non-cancelled orders','TSh')}${kpi('Payments received',money(paid),'Posted order payments','✓')}${kpi('Recorded expenses',money(expenses),'Manually entered expenses','TSh')}${kpi('Sales less expenses',money(sales-expenses),'Not a verified net profit figure','∑')}</div><div class="notice">Operational record only; statutory accounting, tax, payroll, supplier liabilities and full cost allocation are not implemented.</div>${table(['Date','Expense description','Category','Amount'],rows)}`},
+reports(){let channels=['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'];let data=channels.map(c=>[c,db.orders.filter(o=>o.type===c).length,sum(db.orders.filter(o=>o.type===c),o=>+o.total||0)]);return pageHead('Reports & Analytics','Review commercial activity and export operational records.',actionBtn('↓ Export all data','exportData()')+' '+actionBtn('↓ Export orders','exportOrders()','btn'))+`<div class="card"><div class="cardhead"><h3>Sales by channel</h3></div>${table(['Channel','Order count','Recorded value'],data.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${money(x[2])}</td></tr>`))}</div><div class="grid two" style="margin-top:15px"><div class="card cardbody"><b>${db.products.length}</b><p class="muted">Product records</p></div><div class="card cardbody"><b>${db.customers.length}</b><p class="muted">Central customer records</p></div></div>`},
+settings(){return pageHead('Business Settings','Official identity, contact channels, operating scope and local data management.')+`<div class="grid cols"><div class="card cardbody"><h3>Official business profile</h3><p><b>MAI FOOD PROCESSING</b></p><p>Instagram: @maifoodprocessing</p><p>Telephone: +255 766 035 086</p><p>Initial market: Dar es Salaam Region, Tanzania</p><p>Branches: Tegeta Kibahaoni · Bunju · Kijitonyama</p></div><div class="card cardbody"><h3>Data management</h3><p class="muted">Records are stored in this browser using local storage. They do not automatically synchronise across devices.</p><button class="btn primary" onclick="exportData()">Export backup (JSON)</button><hr><button class="btn" onclick="document.getElementById('importFile').click()">Import backup (JSON)</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"><hr><button class="btn danger" onclick="resetData()">Reset application data</button></div></div><div class="footer-note">Application build: MAI Food Processing Enterprise System · Local browser prototype · Developed by AAMUSH TECHNOLOGIES.</div>`}
 };
-
-function openModal(title,body,save){
- document.getElementById('modalTitle').textContent=title;
- document.getElementById('modalBody').innerHTML=body;
- modalSaveAction=save;
- document.getElementById('modalback').classList.add('show');
-}
-function closeModal(){
- document.getElementById('modalback').classList.remove('show');
- modalSaveAction=null;
-}
-document.getElementById('modalClose').onclick=closeModal;
-document.getElementById('modalCancel').onclick=closeModal;
-document.getElementById('modalSave').onclick=()=>{if(modalSaveAction)modalSaveAction()};
-
-function field(label,name,placeholder='',type='text',value=''){
- return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" value="${esc(value)}"></div>`;
-}
-function selectField(label,name,options,value=''){
- return `<div class="field"><label>${label}</label><select name="${name}">${options.map(x=>`<option ${x===value?'selected':''}>${x}</option>`).join('')}</select></div>`;
-}
-function getForm(){
- return Object.fromEntries([...document.querySelectorAll('#modalBody [name]')].map(x=>[x.name,x.value.trim()]));
-}
-
-function openProduct(p=null){
- const x=p||{};
- openModal(p?'Edit product':'Add product',`<div class="formgrid">${field('Product name','name','Product name','text',x.name||'')}${field('SKU / product code','sku','Unique code','text',x.id||'')}${selectField('Product group','category',['Finished Burger','Processed Product'],x.category||'Finished Burger')}${field('Product tier / type','tier','e.g. Economy, Beef Patty','text',x.tier||'')}${field('Retail selling price (TSh)','price','0','number',x.price||0)}${field('Unit production cost (TSh)','cost','Enter verified cost','number',x.cost||0)}${selectField('Unit','unit',['piece','pack','box','carton','kg'],x.unit||'piece')}${selectField('Status','status',['Active','Pending specification','Inactive'],x.status||'Active')}<div class="field full"><label>Description / specification</label><textarea name="description" rows="3">${esc(x.description||'')}</textarea></div></div>`,()=>{
-  let f=getForm();
-  if(!f.name||!f.sku){alert('Product name and SKU are required.');return}
-  let rec={id:f.sku,name:f.name,category:f.category,tier:f.tier,price:Number(f.price||0),cost:Number(f.cost||0),unit:f.unit,status:f.status,description:f.description};
-  if(p){
-   let i=db.products.findIndex(z=>z.id===p.id);
-   db.products[i]=rec;
-  }else{
-   if(db.products.some(z=>z.id===rec.id)){alert('That SKU already exists.');return}
-   db.products.push(rec);
-  }
-  closeModal();persist();
- });
-}
-function editProduct(id){let p=db.products.find(x=>x.id===id);if(p)openProduct(p)}
-
-function openCustomer(type='Retail',c=null){
- let x=c||{};
- openModal(c?'Edit customer':'Register customer',`<div class="formgrid">${field('Customer / contact name','name','Full name','text',x.name||'')}${field('Business / organisation','business','Business name (if applicable)','text',x.business||'')}${selectField('Customer category','type',['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'],x.type||type)}${field('Telephone','phone','+255...','tel',x.phone||'')}${field('Email (optional)','email','Business email','email',x.email||'')}${field('Delivery area / territory','area','e.g. Masaki, Ubungo','text',x.area||'')}${selectField('Payment terms','terms',['Prepayment','Pay on delivery','7 days','14 days','30 days','Contract terms'],x.terms||'Prepayment')}${selectField('Account status','status',['Active','Pending approval','Suspended'],x.status||'Active')}<div class="field full"><label>Delivery address / instructions</label><textarea name="address" rows="2">${esc(x.address||'')}</textarea></div></div>`,()=>{
-  let f=getForm();
-  if(!f.name){alert('Customer name is required.');return}
-  let rec={id:x.id||id('CUS'),...f};
-  if(c){
-   let i=db.customers.findIndex(z=>z.id===c.id);
-   db.customers[i]=rec;
-  }else db.customers.push(rec);
-  closeModal();persist();
- });
-}
-function editCustomer(cid){let c=db.customers.find(x=>x.id===cid);if(c)openCustomer(c.type,c)}
-
-function openOrder(type='Retail'){
- let opts=db.customers.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} — ${esc(c.type)}</option>`).join('');
- let prods=db.products.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${p.price?money(p.price):'Price not set'}</option>`).join('');
- openModal('Create sales order',`<div class="formgrid">${selectField('Sales channel','type',['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'],type)}<div class="field"><label>Registered customer (optional)</label><select name="customerId"><option value="">Walk-in / new customer</option>${opts}</select></div>${field('Customer / business name','customerName','Customer name')}${field('Order date','date','','date',today())}<div class="field"><label>Product</label><select name="productId">${prods}</select></div>${field('Quantity','qty','Number of pieces / packs','number','1')}${field('Agreed unit price (TSh)','unitPrice','Use approved rate','number','')}${selectField('Payment status','payment',['Pending','Paid','Part-paid','Credit approved'])}${selectField('Order status','status',['Pending','Awaiting production','Processing','Ready for dispatch','Dispatched','Delivered','Completed','Cancelled'])}<div class="field full"><label>Delivery destination / instructions</label><textarea name="destination" rows="2" placeholder="Area, address, recipient and instructions"></textarea></div><div class="field full"><label>Commercial note</label><textarea name="note" rows="2" placeholder="Quotation reference, agreed terms, event date, etc."></textarea></div></div><div class="smalltext" style="margin-top:10px">Enter an approved unit price. The catalogue price is not automatically treated as a wholesale or contract rate.</div>`,()=>{
-  let f=getForm(),p=db.products.find(x=>x.id===f.productId);
-  let qty=Number(f.qty),price=Number(f.unitPrice||p?.price||0);
-  if(!f.customerName||!p||qty<=0||price<=0){alert('Enter customer name, a valid quantity and an approved unit price.');return}
-  let customer=db.customers.find(c=>c.id===f.customerId);
-  let o={id:id('ORD'),date:f.date||today(),type:f.type,customerId:f.customerId,customerName:f.customerName,productId:p.id,productName:p.name,qty,unitPrice:price,total:qty*price,payment:f.payment,status:f.status,destination:f.destination,note:f.note};
-  db.orders.push(o);
-  closeModal();persist();
- });
-}
-function editOrderStatus(oid){
- let o=db.orders.find(x=>x.id===oid);
- if(!o)return;
- openModal('Update order status',`<div class="formgrid">${selectField('Order status','status',['Pending','Awaiting production','Processing','Ready for dispatch','Dispatched','Delivered','Completed','Cancelled'],o.status)}${selectField('Payment status','payment',['Pending','Paid','Part-paid','Credit approved'],o.payment)}</div>`,()=>{
-  let f=getForm();o.status=f.status;o.payment=f.payment;
-  closeModal();persist();
- });
-}
-
-function openProduction(){
- let prods=db.products.map(p=>p.name);
- openModal('Record production batch',`<div class="formgrid">${field('Production date','date','','date',today())}${selectField('Product','product',prods)}${field('Quantity produced','qty','Quantity','number')}${selectField('Unit','unit',['pieces','packs','kg','cartons'])}${field('Batch / lot reference','batch','Batch reference')}${selectField('Production status','status',['Planned','In progress','Completed','Quality hold'])}<div class="field full"><label>Quality / production notes</label><textarea name="notes" rows="2"></textarea></div></div>`,()=>{
-  let f=getForm();
-  if(!f.qty||Number(f.qty)<=0){alert('Enter a valid production quantity.');return}
-  db.production.push({id:id('BAT'),...f,qty:Number(f.qty)});
-  closeModal();persist();
- });
-}
-
-function openStock(x=null){
- let v=x||{};
- openModal(x?'Adjust stock item':'Add inventory item',`<div class="formgrid">${field('Stock item','name','e.g. burger buns, packaging','text',v.name||'')}${selectField('Category','category',['Ingredients','Packaging','Processed Products','Finished Burgers','Cleaning & Safety','Other'],v.category||'Ingredients')}${field('Available quantity','qty','Quantity','number',v.qty??'')}${field('Reorder level','reorder','Minimum quantity','number',v.reorder??'')}${field('Unit','unit','pieces, kg, packs','text',v.unit||'kg')}${field('Unit cost (TSh)','cost','Optional verified cost','number',v.cost||0)}</div>`,()=>{
-  let f=getForm();
-  if(!f.name||f.qty===''||f.reorder===''){alert('Item name, quantity and reorder level are required.');return}
-  let rec={id:v.id||id('STK'),...f,qty:Number(f.qty),reorder:Number(f.reorder),cost:Number(f.cost||0),updated:true};
-  if(v.id){
-   let i=db.inventory.findIndex(z=>z.id===v.id);
-   db.inventory[i]=rec;
-  }else db.inventory.push(rec);
-  closeModal();persist();
- });
-}
+const wholesaleViews={
+accounts(){let rows=db.wholesaleAccounts.map(a=>{let c=customer(a.customerId);return `<tr><td><b>${esc(c?.business||c?.name||'Missing customer')}</b><div class="smalltext">${esc(c?.name||'')}</div></td><td>${esc(c?.phone||'—')}</td><td>${esc(c?.area||'—')}</td><td>${esc(a.terms||c?.terms||'Prepayment')}</td><td>${money(a.creditLimit||0)}</td><td>${status(a.status)}</td><td><button class="btn small" onclick="editWholesaleAccount('${a.id}')">Manage</button></td></tr>`});return `<div class="card"><div class="cardhead"><h3>Wholesale account register</h3><button class="btn primary small" onclick="assignWholesaleAccount()">＋ Assign existing customer</button></div><div class="cardbody"><div class="notice">This register does not create customer records. It assigns a wholesale profile to an existing record in the central Customer Registry. Register a new customer there first.</div></div>${table(['Business / account','Contact','Area','Payment terms','Credit limit','Account status','Action'],rows)}</div>`},
+pricing(){let rows=db.wholesaleRates.slice().reverse().map(r=>{let c=customer(r.customerId),p=product(r.productId);return `<tr><td>${esc(c?.business||c?.name||'Unknown')}</td><td>${esc(p?.name||'Unknown product')}</td><td>${money(r.unitPrice)}</td><td>${esc(r.effectiveFrom||'—')} – ${esc(r.effectiveTo||'Open')}</td><td>${status(r.status)}</td><td>${esc(r.approvedBy||'—')}</td><td>${r.status==='Pending approval'?`<button class="btn small" onclick="approveRate('${r.id}')">Approve</button> <button class="btn small danger" onclick="rejectRate('${r.id}')">Reject</button>`:`<button class="btn small" onclick="editRate('${r.id}')">Review</button>`}</td></tr>`});return `<div class="card"><div class="cardhead"><h3>Customer-specific negotiated product rates</h3><button class="btn primary small" onclick="openRate()">＋ Propose rate</button></div><div class="cardbody"><div class="notice">A proposed rate cannot be used for a wholesale order until it is approved. Approval records the approver name and date.</div></div>${table(['Customer','Product','Negotiated unit price','Effective period','Approval status','Approved by','Control'],rows)}</div>`},
+orders(){let rows=db.orders.filter(o=>o.type==='Wholesale').slice().reverse().map(o=>`<tr><td><b>${esc(o.id)}</b><div class="smalltext">${esc(o.date)}</div></td><td>${esc(o.customerName)}</td><td>${esc(o.productName)} × ${o.qty}</td><td>${money(o.unitPrice)}</td><td>${money(o.total)}</td><td>${money(Math.max(0,+o.total-paidForOrder(o.id)))}</td><td>${status(o.status)}</td><td><button class="btn small" onclick="editOrderStatus('${o.id}')">Update</button></td></tr>`);return `<div class="card"><div class="cardhead"><h3>Wholesale order register</h3><button class="btn primary small" onclick="openWholesaleOrder()">＋ New wholesale order</button></div>${table(['Order / date','Account','Product / quantity','Unit rate','Order total','Balance','Status','Action'],rows)}</div>`},
+fulfilment(){let rows=db.deliveries.filter(d=>{let o=db.orders.find(x=>x.id===d.orderId);return o?.type==='Wholesale'}).slice().reverse().map(d=>`<tr><td>${esc(d.id)}</td><td>${esc(d.orderId)}</td><td>${esc(d.destination)}</td><td>${esc(d.area)}</td><td>${esc(d.rider||'Unassigned')}</td><td>${esc(d.date)}</td><td>${status(d.status)}</td><td><button class="btn small" onclick="editDelivery('${d.id}')">Update</button></td></tr>`);return `<div class="card"><div class="cardhead"><h3>Wholesale fulfilment and dispatch</h3><button class="btn primary small" onclick="openWholesaleDispatch()">＋ Create dispatch</button></div><div class="cardbody"><div class="notice">Dispatch records are linked to wholesale order references and also appear in the central Distribution & Fleet workspace.</div></div>${table(['Dispatch','Wholesale order','Destination','Territory','Rider / vehicle','Date','Status','Action'],rows)}</div>`},
+payments(){let rows=db.wholesalePayments.slice().reverse().map(p=>{let c=customer(p.customerId),o=db.orders.find(x=>x.id===p.orderId);return `<tr><td>${esc(p.date)}</td><td>${esc(c?.business||c?.name||'Unknown')}</td><td>${esc(p.orderId||'Account credit')}</td><td>${esc(p.method)}</td><td>${esc(p.reference||'—')}</td><td>${money(p.amount)}</td></tr>`});let customers=[...new Set(db.wholesaleAccounts.map(a=>a.customerId))];let statements=customers.map(cid=>{let c=customer(cid),orders=db.orders.filter(o=>o.type==='Wholesale'&&o.customerId===cid&&o.status!=='Cancelled'),total=sum(orders,o=>+o.total||0),paid=sum(db.wholesalePayments.filter(p=>p.customerId===cid),p=>+p.amount||0);return `<tr><td>${esc(c?.business||c?.name||'Unknown')}</td><td>${orders.length}</td><td>${money(total)}</td><td>${money(paid)}</td><td><b>${money(total-paid)}</b></td><td><button class="btn small" onclick="customerStatement('${cid}')">View statement</button></td></tr>`});return `<div class="card"><div class="cardhead"><h3>Record wholesale payment</h3><button class="btn primary small" onclick="openWholesalePayment()">＋ Record receipt</button></div><div class="cardbody"><div class="notice">Record receipts against a wholesale account and, where applicable, a specific order. This is a manual ledger entry; it does not verify bank or mobile-money settlement.</div></div>${table(['Date','Customer','Order','Method','Reference','Amount'],rows)}</div><div class="card" style="margin-top:15px"><div class="cardhead"><h3>Account statements and balances</h3></div>${table(['Wholesale account','Orders','Invoiced','Receipts','Outstanding','Statement'],statements)}</div>`},
+reports(){let os=db.orders.filter(o=>o.type==='Wholesale'&&o.status!=='Cancelled'),revenue=sum(os,o=>+o.total||0),paid=sum(db.wholesalePayments,p=>+p.amount||0),balances=db.wholesaleAccounts.map(a=>{let c=customer(a.customerId),orders=os.filter(o=>o.customerId===a.customerId);return {name:c?.business||c?.name||'Unknown',sales:sum(orders,o=>+o.total||0),orders:orders.length,paid:sum(db.wholesalePayments.filter(p=>p.customerId===a.customerId),p=>+p.amount||0)}}).sort((a,b)=>b.sales-a.sales);let rows=balances.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.orders}</td><td>${money(x.sales)}</td><td>${money(x.paid)}</td><td>${money(x.sales-x.paid)}</td></tr>`);return `<div class="grid kpis">${kpi('Wholesale revenue',money(revenue),'Non-cancelled wholesale orders','TSh')}${kpi('Receipts recorded',money(paid),'Posted wholesale payments','✓')}${kpi('Outstanding',money(revenue-paid),'Sales less recorded receipts','◷')}${kpi('Active accounts',db.wholesaleAccounts.filter(a=>a.status==='Active').length,'Current wholesale profiles','▥')}</div><div class="card"><div class="cardhead"><h3>Customer performance</h3><button class="btn small" onclick="exportWholesaleReport()">Export report CSV</button></div>${table(['Account','Orders','Sales','Receipts','Balance'],rows)}</div><div class="card cardbody" style="margin-top:15px"><h3>Fulfilment status</h3><div class="metricline"><span>Dispatched</span><b>${db.deliveries.filter(d=>db.orders.some(o=>o.id===d.orderId&&o.type==='Wholesale')&&d.status==='Dispatched').length}</b></div><div class="metricline"><span>Delivered</span><b>${db.deliveries.filter(d=>db.orders.some(o=>o.id===d.orderId&&o.type==='Wholesale')&&d.status==='Delivered').length}</b></div><div class="metricline"><span>Awaiting dispatch / delivery</span><b>${os.filter(o=>!['Delivered','Completed','Cancelled'].includes(o.status)).length}</b></div></div>`}
+};
+function setWhTab(t){whTab=t;render()}
+function customer(cid){return db.customers.find(c=>c.id===cid)}
+function product(pid){return db.products.find(p=>p.id===pid)}
+function paidForOrder(oid){return sum(db.wholesalePayments.filter(p=>p.orderId===oid),p=>+p.amount||0)}
+function accountFor(cid){return db.wholesaleAccounts.find(a=>a.customerId===cid&&a.status==='Active')}
+function openModal(t,b,save){document.getElementById('modalTitle').textContent=t;document.getElementById('modalBody').innerHTML=b;modalSaveAction=save;document.getElementById('modalSave').style.display='';document.getElementById('modalCancel').textContent='Cancel';document.getElementById('modalback').classList.add('show')}
+function closeModal(){document.getElementById('modalback').classList.remove('show');modalSaveAction=null}
+document.getElementById('modalClose').onclick=closeModal;document.getElementById('modalCancel').onclick=closeModal;document.getElementById('modalSave').onclick=()=>{if(modalSaveAction)modalSaveAction()};
+function field(l,n,ph='',type='text',v=''){return `<div class="field"><label>${l}</label><input name="${n}" type="${type}" placeholder="${ph}" value="${esc(v)}"></div>`}
+function selectField(l,n,opts,v=''){return `<div class="field"><label>${l}</label><select name="${n}">${opts.map(x=>{let val=typeof x==='object'?x.value:x,label=typeof x==='object'?x.label:x;return `<option value="${esc(val)}" ${val===v?'selected':''}>${esc(label)}</option>`}).join('')}</select></div>`}
+function getForm(){return Object.fromEntries([...document.querySelectorAll('#modalBody [name]')].map(x=>[x.name,x.value.trim()]))}
+function openProduct(p=null){let x=p||{};openModal(p?'Edit product':'Add product',`<div class="formgrid">${field('Product name','name','Product name','text',x.name||'')}${field('SKU / product code','sku','Unique code','text',x.id||'')}${selectField('Product group','category',['Finished Burger','Processed Product'],x.category||'Finished Burger')}${field('Product tier / type','tier','e.g. Economy, Beef Patty','text',x.tier||'')}${field('Retail price (TSh)','price','0','number',x.price||0)}${field('Unit cost (TSh)','cost','Verified cost','number',x.cost||0)}${selectField('Unit','unit',['piece','pack','box','carton','kg'],x.unit||'piece')}${selectField('Status','status',['Active','Pending specification','Inactive'],x.status||'Active')}<div class="field full"><label>Description / specification</label><textarea name="description">${esc(x.description||'')}</textarea></div></div>`,()=>{let f=getForm();if(!f.name||!f.sku){alert('Product name and SKU are required.');return}let r={id:f.sku,name:f.name,category:f.category,tier:f.tier,price:+f.price||0,cost:+f.cost||0,unit:f.unit,status:f.status,description:f.description};if(p){let i=db.products.findIndex(z=>z.id===p.id);db.products[i]=r}else{if(db.products.some(z=>z.id===r.id)){alert('SKU already exists.');return}db.products.push(r)}closeModal();persist()})}
+function editProduct(pid){let p=product(pid);if(p)openProduct(p)}
+function openCustomer(c=null){let x=c||{};openModal(c?'Edit customer':'Register customer',`<div class="formgrid">${field('Customer / contact name','name','Full name','text',x.name||'')}${field('Business / organisation','business','Business name','text',x.business||'')}${selectField('Customer category','type',['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'],x.type||'Retail')}${field('Telephone','phone','+255...','tel',x.phone||'')}${field('Email','email','Business email','email',x.email||'')}${field('Delivery area','area','e.g. Masaki, Ubungo','text',x.area||'')}${selectField('Payment terms','terms',['Prepayment','Pay on delivery','7 days','14 days','30 days','Contract terms'],x.terms||'Prepayment')}${selectField('Account status','status',['Active','Pending approval','Suspended'],x.status||'Active')}<div class="field full"><label>Delivery address / instructions</label><textarea name="address">${esc(x.address||'')}</textarea></div></div>`,()=>{let f=getForm();if(!f.name){alert('Customer name is required.');return}let r={id:x.id||id('CUS'),...f};if(c){let i=db.customers.findIndex(z=>z.id===c.id);db.customers[i]=r}else db.customers.push(r);closeModal();persist()})}
+function editCustomer(cid){let c=customer(cid);if(c)openCustomer(c)}
+function assignWholesaleAccount(){let available=db.customers.filter(c=>!db.wholesaleAccounts.some(a=>a.customerId===c.id));if(!available.length){alert(db.customers.length?'Every registered customer already has a wholesale account, or no additional customer is available. Register any new customer in Customer Registry first.':'There are no registered customers. Register the customer in Customer Registry before assigning a wholesale account.');return}openModal('Assign existing customer to Wholesale Desk',`<div class="notice">This action creates a wholesale account profile only. It does not create or duplicate a Customer Registry record.</div><div class="formgrid">${selectField('Existing Customer Registry record','customerId',available.map(c=>({value:c.id,label:(c.business||c.name)+' — '+c.name}))) }${selectField('Wholesale account status','status',['Pending approval','Active','Suspended'],'Pending approval')}${selectField('Payment terms','terms',['Prepayment','Pay on delivery','7 days','14 days','30 days','Contract terms'],'Prepayment')}${field('Credit limit (TSh)','creditLimit','0','number','0')}${field('Credit period (days)','creditDays','0','number','0')}<div class="field full"><label>Supply agreement / account notes</label><textarea name="notes" rows="3"></textarea></div></div>`,()=>{let f=getForm(),c=customer(f.customerId);if(!c||db.wholesaleAccounts.some(a=>a.customerId===c.id)){alert('Select a valid customer without an existing wholesale account.');return}db.wholesaleAccounts.push({id:id('WAC'),customerId:c.id,status:f.status,terms:f.terms,creditLimit:+f.creditLimit||0,creditDays:+f.creditDays||0,notes:f.notes,createdAt:today()});closeModal();persist()})}
+function editWholesaleAccount(aid){let a=db.wholesaleAccounts.find(x=>x.id===aid);if(!a)return;openModal('Manage wholesale account',`<div class="formgrid"><div class="field full"><label>Customer</label><input disabled value="${esc(customer(a.customerId)?.business||customer(a.customerId)?.name||'Unknown')}"></div>${selectField('Account status','status',['Pending approval','Active','Suspended'],a.status)}${selectField('Payment terms','terms',['Prepayment','Pay on delivery','7 days','14 days','30 days','Contract terms'],a.terms)}${field('Credit limit (TSh)','creditLimit','0','number',a.creditLimit||0)}${field('Credit period (days)','creditDays','0','number',a.creditDays||0)}<div class="field full"><label>Supply agreement / notes</label><textarea name="notes">${esc(a.notes||'')}</textarea></div></div>`,()=>{let f=getForm();Object.assign(a,{status:f.status,terms:f.terms,creditLimit:+f.creditLimit||0,creditDays:+f.creditDays||0,notes:f.notes});closeModal();persist()})}
+function openRate(r=null){let accounts=db.wholesaleAccounts.filter(a=>a.status==='Active'),existing=db.wholesaleRates;let opts=accounts.map(a=>{let c=customer(a.customerId);return {value:a.customerId,label:c?.business||c?.name||a.customerId}});if(!opts.length){alert('Assign and activate a wholesale account before proposing negotiated pricing.');return}openModal(r?'Review negotiated rate':'Propose negotiated product rate',`<div class="formgrid">${selectField('Wholesale account','customerId',opts,r?.customerId||opts[0].value)}${selectField('Product','productId',db.products.map(p=>({value:p.id,label:p.name})),r?.productId||db.products[0]?.id)}${field('Negotiated unit price (TSh)','unitPrice','Agreed price','number',r?.unitPrice||'')}${field('Effective from','effectiveFrom','','date',r?.effectiveFrom||today())}${field('Effective to (optional)','effectiveTo','','date',r?.effectiveTo||'')}${field('Proposed by','proposedBy','Name / role', 'text',r?.proposedBy||'')}<div class="field full"><label>Commercial justification / approval note</label><textarea name="notes">${esc(r?.notes||'')}</textarea></div></div>`,()=>{let f=getForm();if(!f.unitPrice||+f.unitPrice<=0){alert('Enter a valid negotiated price.');return}if(r){Object.assign(r,{...f,unitPrice:+f.unitPrice,status:'Pending approval',approvedBy:'',approvedAt:''})}else db.wholesaleRates.push({id:id('RATE'),...f,unitPrice:+f.unitPrice,status:'Pending approval',createdAt:today()});closeModal();persist()})}
+function approveRate(rid){let r=db.wholesaleRates.find(x=>x.id===rid);if(!r)return;let who=prompt('Enter the name of the authorised approver:');if(!who||!who.trim())return;r.status='Approved';r.approvedBy=who.trim();r.approvedAt=today();persist()}
+function rejectRate(rid){let r=db.wholesaleRates.find(x=>x.id===rid);if(!r)return;let reason=prompt('Reason for rejection (optional):')||'';r.status='Rejected';r.rejectionReason=reason;persist()}
+function editRate(rid){let r=db.wholesaleRates.find(x=>x.id===rid);if(r)openRate(r)}
+function approvedRate(cid,pid){let d=today();return db.wholesaleRates.filter(r=>r.customerId===cid&&r.productId===pid&&r.status==='Approved'&&(!r.effectiveFrom||r.effectiveFrom<=d)&&(!r.effectiveTo||r.effectiveTo>=d)).sort((a,b)=>(b.effectiveFrom||'').localeCompare(a.effectiveFrom||''))[0]}
+function openWholesaleOrder(){let accounts=db.wholesaleAccounts.filter(a=>a.status==='Active');if(!accounts.length){alert('No active wholesale account is available. Assign an existing Customer Registry customer and activate the account first.');go('wholesale');whTab='accounts';render();return}let custOpts=accounts.map(a=>{let c=customer(a.customerId);return {value:c.id,label:(c.business||c.name)+' — '+c.name}});let prodOpts=db.products.map(p=>({value:p.id,label:p.name+' — '+(p.price?money(p.price):'No catalogue price')}));openModal('Create wholesale order',`<div class="formgrid">${selectField('Wholesale account','customerId',custOpts,custOpts[0].value)}${field('Order date','date','','date',today())}${selectField('Product','productId',prodOpts,prodOpts[0]?.value)}${field('Quantity','qty','Quantity','number','1')}<div class="field full"><label>Approved negotiated rate / pricing status</label><div id="rateInfo" class="notice">Select an account and product to check approved negotiated pricing.</div></div>${field('Unit price (TSh)','unitPrice','Approved rate only','number','')}${selectField('Payment status','payment',['Pending','Paid','Part-paid','Credit approved'])}${selectField('Order status','status',['Pending','Awaiting production','Processing','Ready for dispatch'], 'Pending')}<div class="field full"><label>Delivery destination / instructions</label><textarea name="destination" rows="2"></textarea></div><div class="field full"><label>Commercial note</label><textarea name="note" rows="2"></textarea></div></div><p class="smalltext">An approved customer-and-product rate is required. If no approved rate exists, create and approve it in Negotiated Pricing before placing the order.</p>`,()=>{let f=getForm(),a=accountFor(f.customerId),c=customer(f.customerId),p=product(f.productId),rate=approvedRate(f.customerId,f.productId),price=+f.unitPrice,qty=+f.qty;if(!a||!c||!p||!rate){alert('An active wholesale account and an approved negotiated rate for this product are required.');return}if(price!==+rate.unitPrice){alert('The entered unit price must match the currently approved negotiated rate: '+money(rate.unitPrice));return}if(qty<=0){alert('Enter a valid quantity.');return}let o={id:id('ORD'),date:f.date||today(),type:'Wholesale',customerId:c.id,customerName:c.name,productId:p.id,productName:p.name,qty,unitPrice:price,total:qty*price,payment:f.payment,status:f.status,destination:f.destination,note:f.note,wholesaleRateId:rate.id};db.orders.push(o);closeModal();persist()})}
+function openWholesaleDispatch(){let orders=db.orders.filter(o=>o.type==='Wholesale'&&!['Delivered','Completed','Cancelled'].includes(o.status));if(!orders.length){alert('There are no open wholesale orders to dispatch.');return}openModal('Create wholesale dispatch',`<div class="formgrid">${selectField('Wholesale order','orderId',orders.map(o=>({value:o.id,label:o.id+' — '+o.customerName+' — '+o.productName}))) }${field('Recipient / destination','destination','Business and address')}${field('Territory / area','area','Dar es Salaam area')}${field('Rider / vehicle','rider','Assigned rider or vehicle')}${field('Dispatch date','date','','date',today())}${selectField('Dispatch status','status',['Scheduled','Assigned','Dispatched','Delivered'],'Scheduled')}${field('Delivery fee (TSh)','fee','0','number','0')}<div class="field full"><label>Dispatch notes / proof of delivery</label><textarea name="notes"></textarea></div></div>`,()=>{let f=getForm(),o=db.orders.find(x=>x.id===f.orderId);if(!o||!f.destination||!f.area){alert('Select an order and enter destination and area.');return}let d={id:id('DSP'),...f,orderId:o.id,fee:+f.fee||0};db.deliveries.push(d);if(['Dispatched','Delivered'].includes(d.status))o.status=d.status;closeModal();persist()})}
+function openWholesalePayment(){let accounts=db.wholesaleAccounts.map(a=>{let c=customer(a.customerId);return {value:a.customerId,label:c?.business||c?.name||a.customerId}});if(!accounts.length){alert('No wholesale accounts exist.');return}openModal('Record wholesale payment / receipt',`<div class="formgrid">${selectField('Wholesale account','customerId',accounts)}<div class="field"><label>Apply to order (optional)</label><select name="orderId" id="paymentOrder"><option value="">Account-level receipt</option></select></div>${field('Receipt date','date','','date',today())}${field('Amount received (TSh)','amount','Amount','number')}${selectField('Payment method','method',['Cash','Bank transfer','Mobile money','Cheque','Other'])}${field('Transaction / receipt reference','reference','Reference number') }<div class="field full"><label>Notes</label><textarea name="notes"></textarea></div></div>`,()=>{let f=getForm(),amt=+f.amount;if(amt<=0){alert('Enter a valid receipt amount.');return}let order=f.orderId?db.orders.find(o=>o.id===f.orderId):null;if(order&&order.customerId!==f.customerId){alert('The selected order does not belong to this account.');return}if(order&&amt>Math.max(0,+order.total-paidForOrder(order.id))){alert('Receipt exceeds the outstanding balance on this order.');return}db.wholesalePayments.push({id:id('PAY'),...f,amount:amt,customerId:f.customerId,orderId:f.orderId||''});if(order){let paid=paidForOrder(order.id)+amt;order.payment=paid>=+order.total?'Paid':'Part-paid'}closeModal();persist()});let sel=document.querySelector('#modalBody [name="customerId"]');sel.addEventListener('change',()=>refreshPaymentOrders(sel.value));refreshPaymentOrders(accounts[0].value)}
+function refreshPaymentOrders(cid){let s=document.getElementById('paymentOrder');if(!s)return;let os=db.orders.filter(o=>o.type==='Wholesale'&&o.customerId===cid&&(+o.total-paidForOrder(o.id))>0);s.innerHTML='<option value="">Account-level receipt</option>'+os.map(o=>`<option value="${esc(o.id)}">${esc(o.id)} — ${esc(o.productName)} — balance ${money(+o.total-paidForOrder(o.id))}</option>`).join('')}
+function customerStatement(cid){let c=customer(cid),os=db.orders.filter(o=>o.type==='Wholesale'&&o.customerId===cid&&o.status!=='Cancelled'),ps=db.wholesalePayments.filter(p=>p.customerId===cid);let lines=[...os.map(o=>({date:o.date,ref:o.id,desc:o.productName+' × '+o.qty,debit:+o.total,credit:0})),...ps.map(p=>({date:p.date,ref:p.reference||p.id,desc:'Payment — '+p.method,debit:0,credit:+p.amount}))].sort((a,b)=>a.date.localeCompare(b.date));let bal=0,rows=lines.map(x=>{bal+=x.debit-x.credit;return `<tr><td>${esc(x.date)}</td><td>${esc(x.ref)}</td><td>${esc(x.desc)}</td><td>${x.debit?money(x.debit):'—'}</td><td>${x.credit?money(x.credit):'—'}</td><td>${money(bal)}</td></tr>`});openModal('Wholesale account statement — '+(c?.business||c?.name||'Customer'),`<p><b>Customer:</b> ${esc(c?.name||'')} · <b>Business:</b> ${esc(c?.business||'—')}</p>${table(['Date','Reference','Description','Debit','Credit','Running balance'],rows)}<div style="text-align:right;padding:12px"><b>Closing balance: ${money(bal)}</b></div><button class="btn" onclick="exportStatement('${cid}')">Export statement CSV</button>`,()=>closeModal());document.getElementById('modalSave').style.display='none';document.getElementById('modalCancel').textContent='Close'}
+function exportStatement(cid){let c=customer(cid),os=db.orders.filter(o=>o.type==='Wholesale'&&o.customerId===cid&&o.status!=='Cancelled'),ps=db.wholesalePayments.filter(p=>p.customerId===cid),lines=[['Date','Reference','Description','Debit','Credit'],...os.map(o=>[o.date,o.id,o.productName+' x '+o.qty,o.total,0]),...ps.map(p=>[p.date,p.reference||p.id,'Payment '+p.method,0,p.amount])];download('wholesale-statement-'+(c?.name||cid)+'.csv',lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function exportWholesaleReport(){let rows=[['Account','Orders','Sales','Receipts','Balance'],...db.wholesaleAccounts.map(a=>{let c=customer(a.customerId),os=db.orders.filter(o=>o.type==='Wholesale'&&o.customerId===a.customerId&&o.status!=='Cancelled'),s=sum(os,o=>+o.total||0),p=sum(db.wholesalePayments.filter(x=>x.customerId===a.customerId),x=>+x.amount||0);return [c?.business||c?.name||'',os.length,s,p,s-p]})];download('mai-wholesale-performance-'+today()+'.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function openOrder(type='Retail'){let customers=db.customers.map(c=>({value:c.id,label:c.name+' — '+c.type}));let prods=db.products.map(p=>({value:p.id,label:p.name+' — '+(p.price?money(p.price):'Price not set')}));openModal('Create sales order',`<div class="formgrid">${selectField('Sales channel','type',['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'],type)}${selectField('Registered customer','customerId',[{value:'',label:'Walk-in / not registered'},...customers],'')}${field('Customer / business name','customerName','Customer name')}${field('Order date','date','','date',today())}${selectField('Product','productId',prods,prods[0]?.value)}${field('Quantity','qty','Quantity','number','1')}${field('Agreed unit price (TSh)','unitPrice','Enter confirmed price','number','')}${selectField('Payment status','payment',['Pending','Paid','Part-paid','Credit approved'])}${selectField('Order status','status',['Pending','Awaiting production','Processing','Ready for dispatch','Dispatched','Delivered','Completed','Cancelled'])}<div class="field full"><label>Delivery destination / instructions</label><textarea name="destination"></textarea></div><div class="field full"><label>Commercial note</label><textarea name="note"></textarea></div></div>`,()=>{let f=getForm(),p=product(f.productId),c=customer(f.customerId),q=+f.qty,price=+f.unitPrice||p?.price||0;if(!p||q<=0||price<=0||(!c&&!f.customerName)){alert('Enter a customer, valid product, quantity and confirmed unit price.');return}if(f.type==='Wholesale'){alert('Create wholesale orders through Wholesale Desk so approved account pricing is enforced.');return}db.orders.push({id:id('ORD'),...f,customerName:c?.name||f.customerName,qty:q,unitPrice:price,total:q*price,productName:p.name});closeModal();persist()})}
+function editOrderStatus(oid){let o=db.orders.find(x=>x.id===oid);if(!o)return;openModal('Update order status',`<div class="formgrid">${selectField('Order status','status',['Pending','Awaiting production','Processing','Ready for dispatch','Dispatched','Delivered','Completed','Cancelled'],o.status)}${selectField('Payment status','payment',['Pending','Paid','Part-paid','Credit approved'],o.payment)}</div>`,()=>{let f=getForm();Object.assign(o,f);closeModal();persist()})}
+function openProduction(){openModal('Record production batch',`<div class="formgrid">${field('Production date','date','','date',today())}${selectField('Product','product',db.products.map(p=>p.name))}${field('Quantity produced','qty','Quantity','number')}${selectField('Unit','unit',['pieces','packs','kg','cartons'])}${field('Batch / lot reference','batch','Batch reference')}${selectField('Production status','status',['Planned','In progress','Completed','Quality hold'])}<div class="field full"><label>Quality / production notes</label><textarea name="notes"></textarea></div></div>`,()=>{let f=getForm();if(+f.qty<=0){alert('Enter a valid quantity.');return}db.production.push({id:id('BAT'),...f,qty:+f.qty});closeModal();persist()})}
+function openStock(x=null){let v=x||{};openModal(x?'Adjust stock item':'Add inventory item',`<div class="formgrid">${field('Stock item','name','Item','text',v.name||'')}${selectField('Category','category',['Ingredients','Packaging','Processed Products','Finished Burgers','Cleaning & Safety','Other'],v.category||'Ingredients')}${field('Available quantity','qty','Quantity','number',v.qty??'')}${field('Reorder level','reorder','Minimum','number',v.reorder??'')}${field('Unit','unit','pieces, kg, packs','text',v.unit||'kg')}${field('Unit cost (TSh)','cost','Optional cost','number',v.cost||0)}</div>`,()=>{let f=getForm();if(!f.name||f.qty===''||f.reorder===''){alert('Item name, quantity and reorder level required.');return}let r={id:v.id||id('STK'),...f,qty:+f.qty,reorder:+f.reorder,cost:+f.cost||0,updated:true};if(v.id)db.inventory[db.inventory.findIndex(z=>z.id===v.id)]=r;else db.inventory.push(r);closeModal();persist()})}
 function editStock(sid){let x=db.inventory.find(z=>z.id===sid);if(x)openStock(x)}
-
-function openDelivery(){
- let orders=db.orders.filter(o=>!['Delivered','Completed','Cancelled'].includes(o.status));
- openModal('Create delivery dispatch',`<div class="formgrid">${selectField('Linked order','orderId',['Not linked',...orders.map(o=>o.id+' — '+o.customerName)])}${field('Recipient / destination','destination','Customer or business')}${field('Territory / area','area','e.g. Masaki, Ilala, Ubungo')}${field('Rider / vehicle','rider','Assigned rider or vehicle')}${field('Dispatch date','date','','date',today())}${selectField('Dispatch status','status',['Scheduled','Assigned','Dispatched','Delivered','Failed delivery'])}${field('Delivery fee (TSh)','fee','Approved delivery charge','number','0')}<div class="field full"><label>Proof of delivery / notes</label><textarea name="notes" rows="2"></textarea></div></div>`,()=>{
-  let f=getForm();
-  if(!f.destination||!f.area){alert('Destination and territory are required.');return}
-  let linked=f.orderId==='Not linked'?'':f.orderId.split(' — ')[0];
-  db.deliveries.push({id:id('DSP'),...f,orderId:linked,fee:Number(f.fee||0)});
-  if(linked){
-   let o=db.orders.find(x=>x.id===linked);
-   if(o&&f.status==='Dispatched')o.status='Dispatched';
-   if(o&&f.status==='Delivered')o.status='Delivered';
-  }
-  closeModal();persist();
- });
-}
-function editDelivery(did){
- let d=db.deliveries.find(x=>x.id===did);
- if(!d)return;
- openModal('Update dispatch',`<div class="formgrid">${selectField('Status','status',['Scheduled','Assigned','Dispatched','Delivered','Failed delivery'],d.status)}${field('Rider / vehicle','rider','Rider','text',d.rider||'')}<div class="field full"><label>Delivery notes / proof reference</label><textarea name="notes" rows="2">${esc(d.notes||'')}</textarea></div></div>`,()=>{
-  let f=getForm();Object.assign(d,f);
-  if(d.orderId){
-   let o=db.orders.find(x=>x.id===d.orderId);
-   if(o&&d.status==='Delivered')o.status='Delivered';
-   if(o&&d.status==='Dispatched')o.status='Dispatched';
-  }
-  closeModal();persist();
- });
-}
-
-function openCampaign(){
- openModal('Create marketing campaign',`<div class="formgrid">${field('Campaign name','name','Campaign title')}${selectField('Channel','channel',['Instagram','WhatsApp','Facebook','Direct sales','Corporate outreach','Other'])}${selectField('Target audience','audience',['Retail customers','Premium customers','Corporate offices','Restaurants and wholesale','Events','All customers'])}${field('Start date','start','','date',today())}${selectField('Status','status',['Planned','Active','Completed','Paused'])}<div class="field full"><label>Campaign objective / notes</label><textarea name="notes" rows="3"></textarea></div></div>`,()=>{
-  let f=getForm();
-  if(!f.name){alert('Campaign name is required.');return}
-  db.campaigns.push({id:id('CAM'),...f});
-  closeModal();persist();
- });
-}
-
-function openExpense(){
- openModal('Record operating expense',`<div class="formgrid">${field('Date','date','','date',today())}${field('Description','description','Expense description')}${selectField('Category','category',['Ingredients','Packaging','Transport','Fuel','Utilities','Labour','Marketing','Rent','Maintenance','Other'])}${field('Amount (TSh)','amount','Amount','number')}</div>`,()=>{
-  let f=getForm();
-  if(!f.description||Number(f.amount)<=0){alert('Enter a description and valid amount.');return}
-  db.expenses.push({id:id('EXP'),...f,amount:Number(f.amount)});
-  closeModal();persist();
- });
-}
-
-function deleteRecord(group,rid){
- if(!confirm('Delete this record?'))return;
- db[group]=db[group].filter(x=>x.id!==rid);
- persist();
-}
-
-function filterTable(inputId,tableId){
- let q=document.getElementById(inputId).value.toLowerCase();
- document.querySelectorAll('#'+tableId+' tbody tr').forEach(r=>
-  r.style.display=r.innerText.toLowerCase().includes(q)?'':'none'
- );
-}
-function filterProductCategory(){
- let v=document.getElementById('productFilter').value;
- document.querySelectorAll('#productTable tbody tr').forEach(r=>
-  r.style.display=!v||r.innerText.includes(v)?'':'none'
- );
-}
-function filterCustomerType(){
- let v=document.getElementById('customerFilter').value;
- document.querySelectorAll('#customerTable tbody tr').forEach(r=>
-  r.style.display=!v||r.innerText.includes(v)?'':'none'
- );
-}
-
-function download(name,content,type){
- let a=document.createElement('a');
- let blob=new Blob([content],{type});
- a.href=URL.createObjectURL(blob);
- a.download=name;a.click();
- URL.revokeObjectURL(a.href);
-}
-function exportData(){
- download('mai-food-processing-backup-'+today()+'.json',JSON.stringify(db,null,2),'application/json');
-}
-function exportOrders(){
- let cols=['id','date','type','customerName','productName','qty','unitPrice','total','payment','status','destination'];
- let lines=[cols.join(','),...db.orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))];
- download('mai-food-processing-orders-'+today()+'.csv',lines.join('\n'),'text/csv');
-}
-function importData(e){
- let f=e.target.files[0];
- if(!f)return;
- let r=new FileReader();
- r.onload=()=>{
-  try{
-   let x=JSON.parse(r.result);
-   if(!x.products||!x.orders||!x.customers)throw Error();
-   db=x;persist();alert('Backup imported successfully.');
-  }catch(err){
-   alert('This file is not a valid MAI Food Processing backup.');
-  }
- };
- r.readAsText(f);
-}
-function resetData(){
- if(!confirm('This will permanently clear records saved in this browser. Export a backup first. Continue?'))return;
- db=JSON.parse(JSON.stringify(initial));
- persist();
-}
-
-function openOrderQuick(){openOrder()}
-
-window.openOrder=openOrder;
-window.openCustomer=openCustomer;
-window.openProduct=openProduct;
-window.editProduct=editProduct;
-window.editCustomer=editCustomer;
-window.editOrderStatus=editOrderStatus;
-window.openProduction=openProduction;
-window.openStock=openStock;
-window.editStock=editStock;
-window.openDelivery=openDelivery;
-window.editDelivery=editDelivery;
-window.openCampaign=openCampaign;
-window.openExpense=openExpense;
-window.deleteRecord=deleteRecord;
-window.filterTable=filterTable;
-window.filterProductCategory=filterProductCategory;
-window.filterCustomerType=filterCustomerType;
-window.go=go;
-window.exportData=exportData;
-window.exportOrders=exportOrders;
-window.importData=importData;
-window.resetData=resetData;
-
-render();
+function openDelivery(){let os=db.orders.filter(o=>!['Delivered','Completed','Cancelled'].includes(o.status));openModal('Create delivery dispatch',`<div class="formgrid">${selectField('Linked order','orderId',[{value:'',label:'Not linked'},...os.map(o=>({value:o.id,label:o.id+' — '+o.customerName}))])}${field('Recipient / destination','destination','Customer or business')}${field('Territory / area','area','Dar es Salaam area')}${field('Rider / vehicle','rider','Assigned rider')}${field('Dispatch date','date','','date',today())}${selectField('Dispatch status','status',['Scheduled','Assigned','Dispatched','Delivered','Failed delivery'])}${field('Delivery fee (TSh)','fee','0','number','0')}<div class="field full"><label>Proof / notes</label><textarea name="notes"></textarea></div></div>`,()=>{let f=getForm();if(!f.destination||!f.area){alert('Destination and area are required.');return}db.deliveries.push({id:id('DSP'),...f,fee:+f.fee||0});let o=db.orders.find(x=>x.id===f.orderId);if(o&&['Dispatched','Delivered'].includes(f.status))o.status=f.status;closeModal();persist()})}
+function editDelivery(did){let d=db.deliveries.find(x=>x.id===did);if(!d)return;openModal('Update dispatch',`<div class="formgrid">${selectField('Status','status',['Scheduled','Assigned','Dispatched','Delivered','Failed delivery'],d.status)}${field('Rider / vehicle','rider','Rider','text',d.rider||'')}<div class="field full"><label>Notes / proof reference</label><textarea name="notes">${esc(d.notes||'')}</textarea></div></div>`,()=>{Object.assign(d,getForm());let o=db.orders.find(x=>x.id===d.orderId);if(o&&['Dispatched','Delivered'].includes(d.status))o.status=d.status;closeModal();persist()})}
+function openCampaign(){openModal('Create marketing campaign',`<div class="formgrid">${field('Campaign name','name','Title')}${selectField('Channel','channel',['Instagram','WhatsApp','Facebook','Direct sales','Corporate outreach','Other'])}${selectField('Target audience','audience',['Retail customers','Premium customers','Corporate offices','Restaurants and wholesale','Events','All customers'])}${field('Start date','start','','date',today())}${selectField('Status','status',['Planned','Active','Completed','Paused'])}<div class="field full"><label>Objective / notes</label><textarea name="notes"></textarea></div></div>`,()=>{let f=getForm();if(!f.name)return alert('Campaign name required.');db.campaigns.push({id:id('CAM'),...f});closeModal();persist()})}
+function openExpense(){openModal('Record operating expense',`<div class="formgrid">${field('Date','date','','date',today())}${field('Description','description','Expense description')}${selectField('Category','category',['Ingredients','Packaging','Transport','Fuel','Utilities','Labour','Marketing','Rent','Maintenance','Other'])}${field('Amount (TSh)','amount','Amount','number')}</div>`,()=>{let f=getForm();if(!f.description||+f.amount<=0)return alert('Description and valid amount required.');db.expenses.push({id:id('EXP'),...f,amount:+f.amount});closeModal();persist()})}
+function deleteRecord(group,rid){if(!confirm('Delete this record?'))return;db[group]=db[group].filter(x=>x.id!==rid);persist()}
+function filterTable(i,t){let q=document.getElementById(i).value.toLowerCase();document.querySelectorAll('#'+t+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
+function filterCustomerType(){let v=document.getElementById('customerFilter').value;document.querySelectorAll('#customerTable tbody tr').forEach(r=>r.style.display=!v||r.innerText.includes(v)?'':'none')}
+function download(name,content,type){let a=document.createElement('a'),blob=new Blob([content],{type});a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function exportData(){download('mai-food-processing-backup-'+today()+'.json',JSON.stringify(db,null,2),'application/json')}
+function exportOrders(){let cols=['id','date','type','customerName','productName','qty','unitPrice','total','payment','status','destination'];let lines=[cols.join(','),...db.orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))];download('mai-food-processing-orders-'+today()+'.csv',lines.join('\n'),'text/csv')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.products||!x.orders||!x.customers)throw Error();db=x;ensureData();persist();alert('Backup imported successfully.')}catch(err){alert('This file is not a valid MAI Food Processing backup.')}};r.readAsText(f)}
+function resetData(){if(!confirm('This will permanently clear records saved in this browser. Export a backup first. Continue?'))return;db=JSON.parse(JSON.stringify(initial));persist()}
+window.openOrder=openOrder;window.openWholesaleOrder=openWholesaleOrder;window.openCustomer=openCustomer;window.openProduct=openProduct;window.editProduct=editProduct;window.editCustomer=editCustomer;window.editOrderStatus=editOrderStatus;window.openProduction=openProduction;window.openStock=openStock;window.editStock=editStock;window.openDelivery=openDelivery;window.editDelivery=editDelivery;window.openCampaign=openCampaign;window.openExpense=openExpense;window.deleteRecord=deleteRecord;window.filterTable=filterTable;window.filterCustomerType=filterCustomerType;window.go=go;window.exportData=exportData;window.exportOrders=exportOrders;window.importData=importData;window.resetData=resetData;window.setWhTab=setWhTab;window.assignWholesaleAccount=assignWholesaleAccount;window.editWholesaleAccount=editWholesaleAccount;window.openRate=openRate;window.approveRate=approveRate;window.rejectRate=rejectRate;window.editRate=editRate;window.openWholesaleDispatch=openWholesaleDispatch;window.openWholesalePayment=openWholesalePayment;window.customerStatement=customerStatement;window.exportStatement=exportStatement;window.exportWholesaleReport=exportWholesaleReport;
+ensureData();document.getElementById('modalback').addEventListener('click',e=>{if(e.target.id==='modalback')closeModal()});render();
 </script>
 </body>
 </html>
