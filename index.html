@@ -73,10 +73,30 @@ products(){let rows=db.products.map(p=>`<tr><td><b>${esc(p.id)}</b></td><td>${es
 customers(){let rows=db.customers.map(c=>`<tr><td><b>${esc(c.name)}</b><div class="smalltext">${esc(c.business||'')}</div></td><td>${esc(c.type)}</td><td>${esc(c.phone||'—')}</td><td>${esc(c.area||'—')}</td><td>${esc(c.terms||'Prepayment')}</td><td>${status(c.status||'Active')}</td><td>${db.wholesaleAccounts.some(a=>a.customerId===c.id)?'<span class="status blue">Wholesale account</span>':''} <button class="btn small" onclick="editCustomer('${c.id}')">Edit</button></td></tr>`);return pageHead('Customer Registry','The central register for all households, businesses, corporate buyers and trade customers.',actionBtn('＋ Register customer','openCustomer()'))+`<div class="toolbar"><input id="customerSearch" placeholder="Search customer, business or phone" oninput="filterTable('customerSearch','customerTable')"><select id="customerFilter" onchange="filterCustomerType()"><option value="">All customer types</option>${['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'].map(x=>`<option>${x}</option>`).join('')}</select></div><div id="customerTable">${table(['Customer / Business','Type','Telephone','Delivery area','Payment terms','Status','Wholesale / action'],rows)}</div>`},
 orders(){let rows=[...db.orders].reverse().map(o=>`<tr><td><b>${esc(o.id)}</b><div class="smalltext">${esc(o.date)}</div></td><td>${esc(o.customerName)}</td><td>${esc(o.type)}</td><td>${esc(o.productName)} × ${o.qty}</td><td>${money(o.total)}</td><td>${status(o.status)}</td><td><button class="btn small" onclick="editOrderStatus('${o.id}')">Update</button></td></tr>`);return pageHead('Sales & Orders','Capture retail, corporate, event and wholesale orders in one order register.',actionBtn('＋ Create order','openOrder()'))+`<div class="grid kpis">${kpi('Total orders',db.orders.length,'All channels','▣')}${kpi('Order value',money(sum(db.orders,o=>+o.total||0)),'Recorded sales value','TSh')}${kpi('Pending',db.orders.filter(o=>!['Completed','Delivered','Cancelled'].includes(o.status)).length,'Requires action','◷')}${kpi('Delivered',db.orders.filter(o=>['Delivered','Completed'].includes(o.status)).length,'Completed orders','✓')}</div>${table(['Order reference','Date','Customer','Channel','Product / quantity','Total','Status','Action'],rows)}`},
 wholesale(){let accounts=db.wholesaleAccounts,os=db.orders.filter(o=>o.type==='Wholesale'),outstanding=sum(os.filter(o=>o.status!=='Cancelled'),o=>Math.max(0,(+o.total||0)-paidForOrder(o.id)));let nav=[['accounts','1. Accounts'],['pricing','2. Negotiated pricing'],['orders','3. Wholesale orders'],['fulfilment','4. Fulfilment & dispatch'],['payments','5. Payments & statements'],['reports','6. Performance reports']];let body=wholesaleViews[whTab]();return pageHead('Wholesale Distribution Desk','Six connected work areas for restaurant, café, hotel, caterer and reseller accounts.',actionBtn('＋ Create wholesale order','openWholesaleOrder()'))+`<div class="grid kpis">${kpi('Wholesale accounts',accounts.length,'Linked Customer Registry records','▥')}${kpi('Wholesale orders',os.length,'Orders in this channel','▣')}${kpi('Wholesale sales',money(sum(os,o=>+o.total||0)),'Recorded order value','TSh')}${kpi('Outstanding balance',money(outstanding),'Calculated from posted payments','◷')}</div><div class="tabs">${nav.map(([k,l])=>`<button class="tab ${whTab===k?'active':''}" onclick="setWhTab('${k}')">${l}</button>`).join('')}</div>${body}<div class="footer-note">Wholesale account, pricing and payment data are stored locally in this browser. This prototype does not provide multi-device synchronisation, bank verification or automated credit approval.</div>`},
-marketing(){let rows=db.campaigns.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.channel)}</td><td>${esc(c.audience)}</td><td>${esc(c.start||'—')}</td><td>${status(c.status)}</td><td><button class="btn small" onclick="deleteRecord('campaigns','${c.id}')">Delete</button></td></tr>`);return pageHead('Marketing Centre','Manage brand campaigns, customer acquisition and promotional activity.',actionBtn('＋ New campaign','openCampaign()'))+`<div class="card"><div class="cardbody"><b>Instagram</b><p><a class="contactlink" href="https://www.instagram.com/mjfoodprocessing/" target="_blank" rel="noopener">@mjfoodprocessing ↗</a></p> <b>Business telephone</b>
-<p>+255 766 035 086</p>
-<b>WhatsApp link</b>
-<p><a href="https://wa.me/255766035086?text=Hello%20MJ%20FOOD%20PROCESSING%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20products." target="_blank" rel="noopener">Open business chat ↗</a></p>
+marketing(){let rows=db.campaigns.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.channel)}</td><td>${esc(c.audience)}</td><td>${esc(c.start||'—')}</td><td>${status(c.status)}</td><td><button class="btn small" onclick="deleteRecord('campaigns','${c.id}')">Delete</button></td></tr>`);return pageHead('Marketing Centre','Manage brand campaigns, customer acquisition and promotional activity.',actionBtn('＋ New campaign','openCampaign()'))+`<div class="card"><div class="cardbody"><b>Instagram</b><p><a class="contactlink" href="https://www.instagram.com/mjfoodprocessing/" target="_blank" rel="noopener">@mjfoodprocessing ↗</a></p> 
+<b>Adeline – Culinary Operations &amp; Production Coordinator</b>
+
+<p>
+Overseeing culinary operations, coordinating food production teams, supporting product development and maintaining food quality at MJ FOOD PROCESSING.
+</p>
+
+<p>
+<strong>Mobile: +255 766 035 086</strong>
+</p>
+
+<p>
+<a href="tel:+255766035086">
+Call Adeline – Direct Mobile Contact
+</a>
+</p>
+
+<p>
+<a href="https://wa.me/255766035086?text=Hello%20Adeline!%20I%20have%20discovered%20MJ%20FOOD%20PROCESSING%20and%20would%20love%20to%20explore%20your%20delicious%20food%20selection.%20Please%20share%20your%20available%20specialities%2C%20today%27s%20offerings%2C%20prices%20and%20ordering%20options.%20I%20am%20interested%20in%20finding%20something%20delicious%20to%20enjoy%20and%20would%20love%20your%20recommendations.%20How%20can%20I%20place%20an%20order%3F"
+target="_blank" rel="noopener">
+Discover Delicious Food – Chat with Adeline ↗
+</a>
+</p>
+
 
 
 <b>Noela – Marketing &amp; Customer Engagement Consultant</b>
