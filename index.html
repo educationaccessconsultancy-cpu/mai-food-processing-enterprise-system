@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b2a">
-<title>MAJ FOOD PROCESSING | Enterprise Command Centre</title>
+<title> MJ FOOD PROCESSING | Enterprise Command Centre</title>
 <style>
 :root{--bg:#f3f5f8;--surface:#fff;--ink:#172334;--muted:#718096;--line:#e4e9ef;--nav:#101b2a;--gold:#d99a36;--green:#198566;--red:#c34f4f;--blue:#3978b8;--shadow:0 10px 30px rgba(24,39,58,.07);--radius:16px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -24,13 +24,13 @@
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brandmark">M</div><div><strong>MAJ FOOD PROCESSING</strong><small>ENTERPRISE COMMAND CENTRE</small></div></div>
+ <div class="brand"><div class="brandmark">M</div><div><strong>MJ FOOD PROCESSING</strong><small>ENTERPRISE COMMAND CENTRE</small></div></div>
  <div class="navlabel">EXECUTIVE</div><button class="navbtn active" data-page="dashboard"><span class="ico">▦</span>Command Centre</button>
  <div class="navlabel">COMMERCIAL</div>
  <button class="navbtn" data-page="products"><span class="ico">▤</span>Product Catalogue</button><button class="navbtn" data-page="customers"><span class="ico">♙</span>Customer Registry</button><button class="navbtn" data-page="orders"><span class="ico">▣</span>Sales & Orders</button><button class="navbtn" data-page="wholesale"><span class="ico">▥</span>Wholesale Desk</button><button class="navbtn" data-page="marketing"><span class="ico">◎</span>Marketing Centre</button>
  <div class="navlabel">OPERATIONS</div><button class="navbtn" data-page="production"><span class="ico">⚙</span>Production Control</button><button class="navbtn" data-page="inventory"><span class="ico">▦</span>Inventory</button><button class="navbtn" data-page="distribution"><span class="ico">⇢</span>Distribution & Fleet</button>
  <div class="navlabel">ADMINISTRATION</div><button class="navbtn" data-page="finance"><span class="ico">TSh</span>Finance & Accounts</button><button class="navbtn" data-page="reports"><span class="ico">▥</span>Reports & Analytics</button><button class="navbtn" data-page="settings"><span class="ico">⚙</span>Business Settings</button>
- <div class="sidebarfoot"><div class="branch-network"><div class="branch-network-title">BRANCH NETWORK</div><div class="branch-item"><strong>TEGETA KIBAONI</strong><small>MAJ FOOD PROCESSING BRANCH</small></div><div class="branch-item"><strong>BUNJU</strong><small>MAJ FOOD PROCESSING BRANCH</small></div><div class="branch-item"><strong>KIJITONYAMA</strong><small>MAJ FOOD PROCESSING BRANCH</small></div></div><div class="noella-signature"><small>AUTHORISED SIGNATURE</small><strong>Noella</strong></div><div class="developer-credit">SYSTEM DEVELOPED BY<b>AAMUSH TECHNOLOGIES</b>Dr. J. K. Mushi</div></div>
+ <div class="sidebarfoot"><div class="branch-network"><div class="branch-network-title">BRANCH NETWORK</div><div class="branch-item"><strong>TEGETA NYUKI</strong><small>MJ FOOD PROCESSING BRANCH</small></div><div class="branch-item"><strong>BUNJU</strong><small>MJ FOOD PROCESSING BRANCH</small></div><div class="branch-item"><strong>KIJITONYAMA</strong><small>MJ FOOD PROCESSING BRANCH</small></div></div><div class="noella-signature"><small>AUTHORISED SIGNATURE</small><strong>Noella</strong></div><div class="developer-credit">SYSTEM DEVELOPED BY<b>AAMUSH TECHNOLOGIES</b>Dr. J. K. Mushi</div></div>
 </aside>
 <main class="main"><header class="topbar"><div><h1 id="topTitle">Executive Command Centre</h1><div class="crumb">MAJ FOOD PROCESSING / <span id="crumb">OVERVIEW</span></div></div><div class="top-actions"><span class="pill">● DAR ES SALAAM</span><div class="avatar">M</div></div></header><div class="content" id="content"></div></main>
 </div>
@@ -79,7 +79,41 @@ inventory(){let rows=db.inventory.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x
 distribution(){let rows=db.deliveries.slice().reverse().map(d=>`<tr><td>${esc(d.id)}</td><td>${esc(d.orderId||'—')}</td><td>${esc(d.destination)}</td><td>${esc(d.area)}</td><td>${esc(d.rider||'Unassigned')}</td><td>${esc(d.date)}</td><td>${status(d.status)}</td><td><button class="btn small" onclick="editDelivery('${d.id}')">Update</button></td></tr>`);return pageHead('Distribution & Fleet Control','Coordinate Dar es Salaam delivery assignments, riders, territories and proof of delivery.',actionBtn('＋ Create dispatch','openDelivery()'))+`<div class="notice">Initial service territory is Dar es Salaam. Delivery charges and zones must be configured from verified operating costs.</div>${table(['Dispatch','Order','Destination','Territory','Rider / vehicle','Dispatch date','Status','Action'],rows)}`},
 finance(){let sales=sum(db.orders.filter(o=>o.status!=='Cancelled'),o=>+o.total||0),expenses=sum(db.expenses,e=>+e.amount||0),paid=sum(db.orders,o=>paidForOrder(o.id));let rows=db.expenses.slice().reverse().map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.description)}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td></tr>`);return pageHead('Finance & Accounts','Monitor recorded sales, wholesale receipts and operating expenses.',actionBtn('＋ Record expense','openExpense()'))+`<div class="grid kpis">${kpi('Recorded sales',money(sales),'Non-cancelled orders','TSh')}${kpi('Payments received',money(paid),'Posted order payments','✓')}${kpi('Recorded expenses',money(expenses),'Manually entered expenses','TSh')}${kpi('Sales less expenses',money(sales-expenses),'Not a verified net profit figure','∑')}</div><div class="notice">Operational record only; statutory accounting, tax, payroll, supplier liabilities and full cost allocation are not implemented.</div>${table(['Date','Expense description','Category','Amount'],rows)}`},
 reports(){let channels=['Retail','Premium','Corporate','Wholesale','Events','Distribution Partner'];let data=channels.map(c=>[c,db.orders.filter(o=>o.type===c).length,sum(db.orders.filter(o=>o.type===c),o=>+o.total||0)]);return pageHead('Reports & Analytics','Review commercial activity and export operational records.',actionBtn('↓ Export all data','exportData()')+' '+actionBtn('↓ Export orders','exportOrders()','btn'))+`<div class="card"><div class="cardhead"><h3>Sales by channel</h3></div>${table(['Channel','Order count','Recorded value'],data.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${money(x[2])}</td></tr>`))}</div><div class="grid two" style="margin-top:15px"><div class="card cardbody"><b>${db.products.length}</b><p class="muted">Product records</p></div><div class="card cardbody"><b>${db.customers.length}</b><p class="muted">Central customer records</p></div></div>`},
-settings(){return pageHead('Business Settings','Official identity, contact channels, operating scope and local data management.')+`<div class="grid cols"><div class="card cardbody"><h3>Official business profile</h3><p><b>MAI FOOD PROCESSING</b></p><p>Instagram: @maifoodprocessing</p><p>Telephone: +255 766 035 086</p><p>Initial market: Dar es Salaam Region, Tanzania</p><p>Branches: Tegeta Kibaoni · Bunju · Kijitonyama</p></div><div class="card cardbody"><h3>Data management</h3><p class="muted">Records are stored in this browser using local storage. They do not automatically synchronise across devices.</p><button class="btn primary" onclick="exportData()">Export backup (JSON)</button><hr><button class="btn" onclick="document.getElementById('importFile').click()">Import backup (JSON)</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"><hr><button class="btn danger" onclick="resetData()">Reset application data</button></div></div><div class="footer-note">Application build: MAJ Food Processing Enterprise System · Local browser prototype · Developed by AAMUSH TECHNOLOGIES.</div>`}
+settings(){return pageHead('Business Settings','Official identity, contact channels, operating scope and local data management.')+`<div class="grid cols"><div class="card cardbody"><h3>Official business profile</h3><p><b>MAI This update standardises the official business identity and updates branch and social media references throughout the MJ FOOD PROCESSING Enterprise Command Centre.
+
+Changes made:
+
+1. Business branding
+   
+   - Replace MJ FOOD PROCESSING with MJ FOOD PROCESSING.
+   - Replace MJJ FOOD PROCESSING with MJ FOOD PROCESSING.
+   - Correct all relevant MAI and MAJ business-branding references to MJ.
+
+2. Branch network
+   
+   - Replace TEGETA KIBAONI 
+   with TEGETA NYUKI.
+   - Update relevant branch listings and associated references.
+
+3. Instagram and social media
+   
+   - Review all Instagram links, profile references and social media labels.
+   - Replace outdated MAI/MAJ branding in Instagram references with MJ.
+   - Ensure the business's Instagram identity consistently reflects MJ FOOD PROCESSING.
+   - Preserve the existing Instagram destination where the actual profile URL has not been independently confirmed.
+
+4. Brand consistency
+   
+   - Standardise business names, headings, labels, contact references and relevant branding elements throughout the application.
+
+Preservation requirements:
+
+- Maintain existing application architecture and interface design.
+- Preserve customer, product, sales and inventory records.
+- Maintain existing navigation and operational functionality.
+- Avoid modifying unrelated business information or application features.
+
+Scope: Business branding standardisation, Tegeta branch renaming and Instagram reference updates only.FOOD PROCESSING</b></p><p>Instagram: @maifoodprocessing</p><p>Telephone: +255 766 035 086</p><p>Initial market: Dar es Salaam Region, Tanzania</p><p>Branches: Tegeta Kibaoni · Bunju · Kijitonyama</p></div><div class="card cardbody"><h3>Data management</h3><p class="muted">Records are stored in this browser using local storage. They do not automatically synchronise across devices.</p><button class="btn primary" onclick="exportData()">Export backup (JSON)</button><hr><button class="btn" onclick="document.getElementById('importFile').click()">Import backup (JSON)</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"><hr><button class="btn danger" onclick="resetData()">Reset application data</button></div></div><div class="footer-note">Application build: MAJ Food Processing Enterprise System · Local browser prototype · Developed by AAMUSH TECHNOLOGIES.</div>`}
 };
 const wholesaleViews={
 accounts(){let rows=db.wholesaleAccounts.map(a=>{let c=customer(a.customerId);return `<tr><td><b>${esc(c?.business||c?.name||'Missing customer')}</b><div class="smalltext">${esc(c?.name||'')}</div></td><td>${esc(c?.phone||'—')}</td><td>${esc(c?.area||'—')}</td><td>${esc(a.terms||c?.terms||'Prepayment')}</td><td>${money(a.creditLimit||0)}</td><td>${status(a.status)}</td><td><button class="btn small" onclick="editWholesaleAccount('${a.id}')">Manage</button></td></tr>`});return `<div class="card"><div class="cardhead"><h3>Wholesale account register</h3><button class="btn primary small" onclick="assignWholesaleAccount()">＋ Assign existing customer</button></div><div class="cardbody"><div class="notice">This register does not create customer records. It assigns a wholesale profile to an existing record in the central Customer Registry. Register a new customer there first.</div></div>${table(['Business / account','Contact','Area','Payment terms','Credit limit','Account status','Action'],rows)}</div>`},
@@ -133,7 +167,7 @@ function filterCustomerType(){let v=document.getElementById('customerFilter').va
 function download(name,content,type){let a=document.createElement('a'),blob=new Blob([content],{type});a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 function exportData(){download('mai-food-processing-backup-'+today()+'.json',JSON.stringify(db,null,2),'application/json')}
 function exportOrders(){let cols=['id','date','type','customerName','productName','qty','unitPrice','total','payment','status','destination'];let lines=[cols.join(','),...db.orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))];download('maj-food-processing-orders-'+today()+'.csv',lines.join('\n'),'text/csv')}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.products||!x.orders||!x.customers)throw Error();db=x;ensureData();persist();alert('Backup imported successfully.')}catch(err){alert('This file is not a valid MaJ Food Processing backup.')}};r.readAsText(f)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.products||!x.orders||!x.customers)throw Error();db=x;ensureData();persist();alert('Backup imported successfully.')}catch(err){alert('This file is not a valid MJ Food Processing backup.')}};r.readAsText(f)}
 function resetData(){if(!confirm('This will permanently clear records saved in this browser. Export a backup first. Continue?'))return;db=JSON.parse(JSON.stringify(initial));persist()}
 window.openOrder=openOrder;window.openWholesaleOrder=openWholesaleOrder;window.openCustomer=openCustomer;window.openProduct=openProduct;window.editProduct=editProduct;window.editCustomer=editCustomer;window.editOrderStatus=editOrderStatus;window.openProduction=openProduction;window.openStock=openStock;window.editStock=editStock;window.openDelivery=openDelivery;window.editDelivery=editDelivery;window.openCampaign=openCampaign;window.openExpense=openExpense;window.deleteRecord=deleteRecord;window.filterTable=filterTable;window.filterCustomerType=filterCustomerType;window.go=go;window.exportData=exportData;window.exportOrders=exportOrders;window.importData=importData;window.resetData=resetData;window.setWhTab=setWhTab;window.assignWholesaleAccount=assignWholesaleAccount;window.editWholesaleAccount=editWholesaleAccount;window.openRate=openRate;window.approveRate=approveRate;window.rejectRate=rejectRate;window.editRate=editRate;window.openWholesaleDispatch=openWholesaleDispatch;window.openWholesalePayment=openWholesalePayment;window.customerStatement=customerStatement;window.exportStatement=exportStatement;window.exportWholesaleReport=exportWholesaleReport;
 ensureData();document.getElementById('modalback').addEventListener('click',e=>{if(e.target.id==='modalback')closeModal()});render();
